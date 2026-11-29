@@ -1,4 +1,4 @@
-# 🚀 Nutrino
+#  Nutrino
 
 Nutrino is a one-page fundraising website for a science and astronomy club at
 Republic High School in Ahmedabad. It introduces the project, shares its
@@ -36,4 +36,6 @@ third-party runtime dependencies. Keep the `images/` directory alongside
 ## 📞 Contact
 - **👨‍💻 Developer**: Chiranjit Mandal
 - **📧 Email**: im.chiranjit@outlook.com
+
+## 📞Contact for more information regarding updates 📧  aman.rahi2026@teachforindia.org
 
