@@ -9,6 +9,7 @@ goal, and provides ways to support the club. 🌌
 
 - 📱 Responsive, single-page layout with sections for the story, photo gallery,
   club plan, budget, and support.
+- 📈 Fundraising progress in INR, manually updated every 24 hours in `index.html`.
 - 🖼️ Interactive photo viewer with previous/next navigation.
 - 💳 UPI QR code and payment link, plus expandable bank-transfer details.
 - 🔗 Optional sharing and copy-to-clipboard controls.
