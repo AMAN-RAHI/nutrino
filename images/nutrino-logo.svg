@@ -1,0 +1,28 @@
+<svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nutrino logo">
+  <defs>
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="62" y1="226" x2="226" y2="76">
+      <stop offset="0" stop-color="#FFC857" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFC857" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#FFC857" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FFC857" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(0,0)">
+    <circle cx="150" cy="150" r="120" fill="#0F1B3D"/>
+    <ellipse cx="150" cy="150" rx="80" ry="30" transform="rotate(-25 150 150)" fill="none" stroke="#7FB5FF" stroke-width="5" opacity="0.95"/>
+    <line x1="62" y1="226" x2="226" y2="76" stroke="url(#trail)" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="226" cy="76" r="30" fill="url(#glow)"/>
+    <circle cx="226" cy="76" r="12" fill="#FFC857"/>
+    <circle cx="95" cy="88" r="3.5" fill="#fff" opacity="0.9"/>
+    <circle cx="205" cy="212" r="3" fill="#fff" opacity="0.8"/>
+    <circle cx="118" cy="52" r="2" fill="#fff" opacity="0.7"/>
+    <circle cx="245" cy="150" r="2.5" fill="#fff" opacity="0.7"/>
+    <circle cx="70" cy="165" r="2" fill="#fff" opacity="0.6"/>
+  </g>
+  <text x="305" y="172" font-family="'Trebuchet MS','Segoe UI',Helvetica,Arial,sans-serif" font-size="92" font-weight="700" fill="#0F1B3D" letter-spacing="1">Nutrino</text>
+  <circle cx="707" cy="108" r="7" fill="#F4A100"/>
+  <text x="309" y="214" font-family="'Trebuchet MS','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#5A6585" letter-spacing="5">SCIENCE &amp; ASTRONOMY CLUB</text>
+  <text x="309" y="244" font-family="'Trebuchet MS','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#8A93AD" letter-spacing="2">REPUBLIC HIGH SCHOOL · AHMEDABAD</text>
+</svg>
