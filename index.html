@@ -95,7 +95,7 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .fundraising-raised-label,.fundraising-goal-label {display:block;color:var(--muted);font:600 .76rem/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .fundraising-goal {text-align:right;font:500 clamp(1.35rem,2.4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em}
 .fundraising-progress {position:relative;display:block;width:100%;height:18px;border:1px solid #cfcfbf;border-radius:20px;overflow:hidden;background:#dedecd}
-.fundraising-progress-fill {position:absolute;inset:0 auto 0 0;width:25.01%;min-width:18px;border-radius:20px;background:linear-gradient(90deg,#9c4f35,#bd7458);box-shadow:inset 0 0 8px #80351e33;transition:width 1.8s cubic-bezier(.22,.72,.28,1)}
+.fundraising-progress-fill {position:absolute;inset:0 auto 0 0;width:31.01%;min-width:18px;border-radius:20px;background:linear-gradient(90deg,#9c4f35,#bd7458);box-shadow:inset 0 0 8px #80351e33;transition:width 1.8s cubic-bezier(.22,.72,.28,1)}
 .fundraising-progress-fill::before,.fundraising-progress-fill::after {content:"";position:absolute;left:-18%;width:136%;height:260%;top:-185%;border-radius:42%;background:#f0efe4;opacity:.42;animation:fundraising-wave 4.8s linear infinite}
 .fundraising-progress-fill::after {top:-174%;left:-30%;border-radius:46%;opacity:.25;animation-duration:6.6s;animation-direction:reverse}
 @keyframes fundraising-wave {to {transform:rotate(360deg)}}
@@ -369,16 +369,16 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       <div>
         <p class="eyebrow section-label">Fundraising update</p>
         <h2 id="fundraising-progress-title">Every contribution brings us closer.</h2>
-        <p class="fundraising-progress-copy">We’ve raised ₹5,002 of our ₹20,000 goal for Nutrino so far.</p>
+        <p class="fundraising-progress-copy">We’ve raised ₹6,202 of our ₹20,000 goal for Nutrino so far.</p>
       </div>
       <div class="fundraising-progress-card">
         <!-- Update the raised amount, progress value, percentage and remaining amount manually. -->
         <div class="fundraising-amounts">
-          <div><span class="fundraising-raised-label">Raised so far (INR)</span><strong class="fundraising-raised" data-raised="5002">₹5,002</strong></div>
+          <div><span class="fundraising-raised-label">Raised so far (INR)</span><strong class="fundraising-raised" data-raised="6202">₹6,202</strong></div>
           <div class="fundraising-goal"><span class="fundraising-goal-label">Goal (INR)</span><strong>₹20,000</strong></div>
         </div>
-        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="5002" aria-valuetext="₹5,002 of ₹20,000 raised, 25.01 percent"><div class="fundraising-progress-fill" style="width:0"></div></div>
-        <div class="fundraising-progress-meta"><span>₹14,998 to go</span><span class="fundraising-percent">25.01% funded</span></div>
+        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="6202" aria-valuetext="₹6,202 of ₹20,000 raised, 31.01 percent"><div class="fundraising-progress-fill" style="width:0"></div></div>
+        <div class="fundraising-progress-meta"><span>₹13,798 to go</span><span class="fundraising-percent">31.01% funded</span></div>
         <div class="fundraising-action">
           <p class="fundraising-update-note">Fundraising status is updated manually every 24 hours.</p>
           <a class="button primary" href="#donate">Help us reach the target</a>
@@ -487,7 +487,7 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       started = true;
       const target = Number(amount.dataset.raised);
       const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-      fill.style.width = '25.01%';
+      fill.style.width = '31.01%';
       if (reduceMotion) {
         amount.textContent = `₹${target.toLocaleString('en-IN')}`;
         return;
