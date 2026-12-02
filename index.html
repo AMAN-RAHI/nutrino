@@ -106,10 +106,11 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .section-label {color:var(--rust);display:flex;align-items:center;gap:9px;margin-bottom:17px}
 .section-label::before {content:"";height:2px;width:24px;background:currentColor}
 .byline {display:flex;align-items:center;gap:13px;margin-top:28px}
-.byline img {border-radius:50%;width:56px;height:56px;object-fit:cover;object-position:center;/* The source is an environmental portrait; crop to the organiser. */object-view-box:inset(40% 25% 8% 47%)}
+.byline img {border-radius:50%;width:56px;height:56px;object-fit:cover;object-position:center;/* The source is an environmental portrait; crop to the organiser. */object-view-box:inset(32% 15% 4% 37%)}
 .byline strong,.byline span {display:block;font-size:1rem;line-height:1.5}
 .byline span {color:var(--muted);font-size:.92rem}
 .letter-body {max-width:680px}
+.bulletin-embed {display:block;width:100%;height:min(72vh,720px);min-height:460px;margin-top:12px;border:1px solid var(--line);background:white}
 .letter-body p,.section-copy,.promise,.name-inner>p,.support-layout>div:first-child>p:not(.eyebrow) {font-size:1.08rem;line-height:1.72;color:#42483e}
 .letter-body p+p,.letter-body blockquote+p {margin-top:16px}
 .letter-body blockquote {margin:24px 0;padding-left:20px;border-left:3px solid #b1694e;font:normal clamp(1.45rem,2.3vw,2.1rem)/1.32 var(--display);letter-spacing:-.035em}
@@ -387,6 +388,7 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       <blockquote>One student told me she wants to <em>“go to college three times.”</em> She meant she wants a PhD.</blockquote>
       <p>I attended the Astronomy Olympiad Exposure Camp at HBCSE (TIFR) in Mumbai. Back at school, our headmaster has agreed to a science and astronomy club. We’ll start with my class and share what we make with other classrooms.</p>
       <p><a class="text-link" href="IAPT_Bulletin_December2026_Anirvan.pdf">Read the December IAPT bulletin about the camp (PDF)</a></p>
+      <iframe class="bulletin-embed" src="IAPT_Bulletin_December2026_Anirvan.pdf" title="December IAPT bulletin about the camp" loading="lazy"></iframe>
     </div>
   </section>
   <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
