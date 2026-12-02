@@ -26,8 +26,9 @@ photo gallery, budget, and support options in a responsive, accessible page.
 
 ```text
 .
-├── index.html       # Page markup, styles, and JavaScript
-└── images/          # Project photos and UPI QR image
+├── index.html                         # Page markup, styles, and JavaScript
+├── IAPT_Bulletin_December2026_Anirvan.pdf # December camp bulletin published by IAPT
+└── images/                            # Project photos and UPI QR image
 ```
 
 The site uses plain HTML, CSS, and JavaScript. It has no build step or
