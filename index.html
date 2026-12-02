@@ -94,13 +94,18 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .fundraising-raised {font:500 clamp(2rem,3.8vw,3rem)/1.1 var(--display);letter-spacing:-.05em;color:var(--rust)}
 .fundraising-raised-label,.fundraising-goal-label {display:block;color:var(--muted);font:600 .76rem/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .fundraising-goal {text-align:right;font:500 clamp(1.35rem,2.4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em}
-.fundraising-progress {display:block;width:100%;height:13px;border:0;border-radius:20px;overflow:hidden;background:#d8d8ca;appearance:none}
-.fundraising-progress::-webkit-progress-bar {background:#d8d8ca;border-radius:20px}
-.fundraising-progress::-webkit-progress-value {background:var(--rust);border-radius:20px}
-.fundraising-progress::-moz-progress-bar {background:var(--rust);border-radius:20px}
+.fundraising-progress {position:relative;display:block;width:100%;height:18px;border:1px solid #cfcfbf;border-radius:20px;overflow:hidden;background:#dedecd}
+.fundraising-progress-fill {position:absolute;inset:0 auto 0 0;width:25.01%;min-width:18px;border-radius:20px;background:linear-gradient(90deg,#9c4f35,#bd7458);box-shadow:inset 0 0 8px #80351e33;transition:width 1.8s cubic-bezier(.22,.72,.28,1)}
+.fundraising-progress-fill::before,.fundraising-progress-fill::after {content:"";position:absolute;left:-18%;width:136%;height:260%;top:-185%;border-radius:42%;background:#f0efe4;opacity:.42;animation:fundraising-wave 4.8s linear infinite}
+.fundraising-progress-fill::after {top:-174%;left:-30%;border-radius:46%;opacity:.25;animation-duration:6.6s;animation-direction:reverse}
+@keyframes fundraising-wave {to {transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce) {.fundraising-progress-fill::before,.fundraising-progress-fill::after {animation:none}.fundraising-progress-fill {transition:none}}
 .fundraising-progress-meta {display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;color:var(--muted);font-size:.94rem}
 .fundraising-percent {color:var(--ink);font-weight:700}
 .fundraising-update-note {margin-top:8px;color:var(--muted);font-size:.86rem}
+.fundraising-action {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.fundraising-action .fundraising-update-note {margin-top:0}
+.fundraising-action .button {min-height:44px;white-space:nowrap}
 .section {padding-block:clamp(63px,6.6vw,100px)}
 .letter-layout,.budget-layout,.plan-layout {display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(50px,8.8vw,132px);align-items:start}
 .section-label {color:var(--rust);display:flex;align-items:center;gap:9px;margin-bottom:17px}
@@ -261,6 +266,8 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   .fundraising-progress-inner {grid-template-columns:1fr;gap:20px;padding-block:31px}
   .fundraising-progress-inner h2 {font-size:2rem}
   .fundraising-progress-card {padding:19px}
+  .fundraising-action {align-items:flex-start;flex-direction:column}
+  .fundraising-action .button {width:100%}
   .letter-layout,.plan-layout,.budget-layout,.name-inner,.support-layout {grid-template-columns:1fr;gap:26px}
   .section {padding-block:49px}
   .byline {margin-top:15px}
@@ -367,12 +374,15 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       <div class="fundraising-progress-card">
         <!-- Update the raised amount, progress value, percentage and remaining amount manually. -->
         <div class="fundraising-amounts">
-          <div><span class="fundraising-raised-label">Raised so far (INR)</span><strong class="fundraising-raised">₹5,002</strong></div>
+          <div><span class="fundraising-raised-label">Raised so far (INR)</span><strong class="fundraising-raised" data-raised="5002">₹5,002</strong></div>
           <div class="fundraising-goal"><span class="fundraising-goal-label">Goal (INR)</span><strong>₹20,000</strong></div>
         </div>
-        <progress class="fundraising-progress" value="5002" max="20000" aria-label="Fundraising progress" aria-valuetext="₹5,002 of ₹20,000 raised, 25.01 percent"></progress>
+        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="5002" aria-valuetext="₹5,002 of ₹20,000 raised, 25.01 percent"><div class="fundraising-progress-fill" style="width:0"></div></div>
         <div class="fundraising-progress-meta"><span>₹14,998 to go</span><span class="fundraising-percent">25.01% funded</span></div>
-        <p class="fundraising-update-note">Fundraising status is updated manually every 24 hours.</p>
+        <div class="fundraising-action">
+          <p class="fundraising-update-note">Fundraising status is updated manually every 24 hours.</p>
+          <a class="button primary" href="#donate">Help us reach the target</a>
+        </div>
       </div>
     </div>
   </section>
@@ -465,7 +475,50 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
 <div class="toast" id="action-status" role="status" aria-live="polite"></div>
 <script>
 (() => {
+  function animateFundraising() {
+    const card = document.querySelector('.fundraising-progress-card');
+    const fill = card?.querySelector('.fundraising-progress-fill');
+    const amount = card?.querySelector('[data-raised]');
+    if (!card || !fill || !amount) return;
+
+    let started = false;
+    const run = () => {
+      if (started) return;
+      started = true;
+      const target = Number(amount.dataset.raised);
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      fill.style.width = '25.01%';
+      if (reduceMotion) {
+        amount.textContent = `₹${target.toLocaleString('en-IN')}`;
+        return;
+      }
+
+      const duration = 1800;
+      const start = performance.now();
+      const update = now => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        amount.textContent = `₹${Math.round(target * eased).toLocaleString('en-IN')}`;
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          run();
+          observer.disconnect();
+        }
+      }, { threshold: 0.25 });
+      observer.observe(card);
+    } else {
+      run();
+    }
+  }
+
   function enhancePage() {
+    animateFundraising();
     const menuToggle = document.getElementById('menu-toggle');
     const nav = document.getElementById('main-nav');
     if (menuToggle && nav) {
