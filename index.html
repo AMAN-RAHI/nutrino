@@ -98,7 +98,18 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .fundraising-progress-fill {position:absolute;inset:0 auto 0 0;width:33.51%;min-width:18px;border-radius:20px;background:linear-gradient(90deg,#5b397f 0%,#356eaa 66%,#e8a94f 100%);box-shadow:0 0 12px #80b8ff65,inset 0 0 8px #fff3;transition:width 1.8s cubic-bezier(.22,.72,.28,1)}
 .fundraising-progress-fill::before,.fundraising-progress-fill::after {content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(circle at 20% 35%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 68% 68%,#fff2b0 0 1px,transparent 1.7px),radial-gradient(circle at 88% 24%,#fff 0 .8px,transparent 1.5px);background-size:43px 22px,59px 22px,67px 22px;opacity:.8;animation:fundraising-stars 3.2s linear infinite}
 .fundraising-progress-fill::after {background-position:19px 7px,31px 0,7px 13px;opacity:.55;animation-duration:4.7s;animation-direction:reverse}
+.fundraising-pluto-marker {position:absolute;z-index:2;top:0;bottom:0;left:32.35%;width:2px;background:#fff0a8;box-shadow:0 0 7px #ffe57d}
 .fundraising-rocket {position:absolute;top:50%;right:2px;z-index:1;font-size:15px;line-height:1;filter:drop-shadow(0 0 4px #fff8);transform:translateY(-50%);animation:fundraising-rocket-float .55s ease-in-out infinite alternate}
+.fundraising-distance-scale {display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;margin-top:13px;padding-top:12px;border-top:1px solid #c9ccba}
+.fundraising-distance-scale>div {min-width:0}
+.fundraising-distance-scale>div:nth-child(2) {text-align:center}
+.fundraising-distance-scale>div:last-child {text-align:right}
+.fundraising-distance-scale strong,.fundraising-distance-scale span {display:block}
+.fundraising-distance-scale strong {font:600 .75rem/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.fundraising-distance-scale span,.fundraising-distance-note {color:var(--muted);font-size:.82rem;line-height:1.45}
+.fundraising-distance-note {margin-top:9px}
+.fundraising-checkpoint {margin-top:12px;padding:9px 12px;border:1px solid #d5c28a;background:#fff9df;color:#3a3b32;font-size:.9rem;line-height:1.5}
+.fundraising-checkpoint strong {color:#75552a}
 @keyframes fundraising-stars {to {background-position:43px 0,59px 0,67px 0}}
 @keyframes fundraising-rocket-float {to {translate:0 -3px}}
 @media (prefers-reduced-motion:reduce) {.fundraising-progress-fill::before,.fundraising-progress-fill::after,.fundraising-rocket {animation:none}.fundraising-progress-fill {transition:none}}
@@ -268,6 +279,9 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   .fundraising-progress-inner {grid-template-columns:1fr;gap:20px;padding-block:31px}
   .fundraising-progress-inner h2 {font-size:2rem}
   .fundraising-progress-card {padding:19px}
+  .fundraising-distance-scale {gap:6px}
+  .fundraising-distance-scale strong {font-size:.67rem}
+  .fundraising-distance-scale span,.fundraising-distance-note {font-size:.78rem}
   .fundraising-action {align-items:flex-start;flex-direction:column}
   .fundraising-action .button {width:100%}
   .letter-layout,.plan-layout,.budget-layout,.name-inner,.support-layout {grid-template-columns:1fr;gap:26px}
@@ -370,8 +384,8 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
     <div class="wrap fundraising-progress-inner">
       <div>
         <p class="eyebrow section-label">Fundraising update</p>
-        <h2 id="fundraising-progress-title">Every contribution brings us closer.</h2>
-        <p class="fundraising-progress-copy">We’ve raised ₹6,702 of our ₹20,000 goal for Nutrino so far.</p>
+        <h2 id="fundraising-progress-title">Our telescope opens a window to the universe.</h2>
+        <p class="fundraising-progress-copy">The telescope stays with our students on Earth; it’s their way to explore planets, stars and galaxies. We’re turning this fundraiser into a playful mission from Earth’s orbit, past Pluto, to the heliopause—the changing boundary where the solar wind meets interstellar space.</p>
       </div>
       <div class="fundraising-progress-card">
         <!-- Update the raised amount, progress value, percentage and remaining amount manually. -->
@@ -379,7 +393,14 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
           <div><span class="fundraising-raised-label">Raised so far (INR)</span><strong class="fundraising-raised" data-raised="6702">₹6,702</strong></div>
           <div class="fundraising-goal"><span class="fundraising-goal-label">Goal (INR)</span><strong>₹20,000</strong></div>
         </div>
-        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="6702" aria-valuetext="₹6,702 of ₹20,000 raised, 33.51 percent"><div class="fundraising-progress-fill" style="width:0"><span class="fundraising-rocket" aria-hidden="true">🚀</span></div></div>
+        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising progress from Earth’s orbit toward the heliopause" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="6702" aria-valuetext="₹6,702 of ₹20,000 raised, 33.51 percent; just beyond Pluto"><div class="fundraising-progress-fill" style="width:0"><span class="fundraising-rocket" aria-hidden="true">🚀</span></div><span class="fundraising-pluto-marker" aria-hidden="true"></span></div>
+        <div class="fundraising-distance-scale" role="group" aria-label="Approximate distances from the Sun">
+          <div><strong>🔭 Earth’s orbit</strong><span>1 AU · mission start</span></div>
+          <div><strong>Pluto</strong><span>~39.5 AU</span></div>
+          <div><strong>Heliopause</strong><span>~120 AU · interstellar boundary</span></div>
+        </div>
+        <p class="fundraising-distance-note">1 AU is about 150 million km. At 33.51% progress, our scale marker is ~40.9 AU from the Sun—just past Pluto. The heliopause’s distance varies; the map is a linear guide, not a flight path.</p>
+        <p class="fundraising-checkpoint"><strong>Milestone reached: Pluto!</strong> Our telescope-powered mission has passed the ~39.5 AU waypoint.</p>
         <div class="fundraising-progress-meta"><span>₹13,298 to go</span><span class="fundraising-percent">33.51% funded</span></div>
         <div class="fundraising-action">
           <p class="fundraising-update-note">Fundraising status is updated manually every 24 hours.</p>
