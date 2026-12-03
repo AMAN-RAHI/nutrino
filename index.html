@@ -121,6 +121,12 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .fundraising-action .button {min-height:44px;white-space:nowrap}
 .section {padding-block:clamp(63px,6.6vw,100px)}
 .letter-layout,.budget-layout,.plan-layout {display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(50px,8.8vw,132px);align-items:start}
+.old-city-section {background:#e6eadf;border-block:1px solid #d1d8c7}
+.old-city-inner {display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(50px,8.8vw,132px);align-items:start;padding-block:clamp(63px,6.6vw,100px)}
+.old-city-inner h2 {max-width:12ch}
+.old-city-subtitle {margin-top:17px;font:italic clamp(1.35rem,2.2vw,1.9rem)/1.35 var(--display);letter-spacing:-.025em;color:#545b50}
+.old-city-copy {max-width:72ch;color:#42483e;font-size:1.04rem;line-height:1.75}
+.old-city-copy p+p {margin-top:17px}
 .section-label {color:var(--rust);display:flex;align-items:center;gap:9px;margin-bottom:17px}
 .section-label::before {content:"";height:2px;width:24px;background:currentColor}
 .byline {display:flex;align-items:center;gap:13px;margin-top:28px}
@@ -246,7 +252,7 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   .header-inner {gap:22px}
   #main-nav {gap:20px}
   .print figcaption {min-height:44px;font-size:1.02rem}
-  .letter-layout,.plan-layout,.budget-layout,.name-inner,.support-layout {gap:39px}
+  .letter-layout,.old-city-inner,.plan-layout,.budget-layout,.name-inner,.support-layout {gap:39px}
   .intro {font-size:1.04rem}
 }
 @media (max-width:760px) {
@@ -285,6 +291,7 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   .fundraising-action {align-items:flex-start;flex-direction:column}
   .fundraising-action .button {width:100%}
   .letter-layout,.plan-layout,.budget-layout,.name-inner,.support-layout {grid-template-columns:1fr;gap:26px}
+  .old-city-inner {grid-template-columns:1fr;gap:20px;padding-block:49px}
   .section {padding-block:49px}
   .byline {margin-top:15px}
   .section-label {margin-bottom:11px}
@@ -349,7 +356,7 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   <div class="wrap header-inner">
     <a class="wordmark" href="#top" aria-label="Nutrino home"><img class="brand-logo" src="images/nutrino-logo.svg?v=20261129" alt="" width="820" height="300"></a>
     <nav id="main-nav" aria-label="Main navigation">
-      <a href="#story">Aman’s note</a><a href="#gallery">Field photos</a><a href="#programs">The plan</a><a href="#vision">Our vision</a><a href="#budget">Budget</a>
+      <a href="#story">Aman’s note</a><a href="#old-city">Old City</a><a href="#gallery">Field photos</a><a href="#programs">The plan</a><a href="#vision">Our vision</a><a href="#budget">Budget</a>
     </nav>
     <div class="header-actions">
       <a class="button header-support" href="#donate"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg> Support Nutrino</a>
@@ -422,6 +429,27 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       <p>I attended the Astronomy Olympiad Exposure Camp at HBCSE (TIFR) in Mumbai. Back at school, our headmaster has agreed to a science and astronomy club. We’ll start with my class and share what we make with other classrooms.</p>
       <p><a class="text-link" href="IAPT_Bulletin_December2026_Anirvan.pdf">Read the December IAPT bulletin about the camp (PDF)</a></p>
       <iframe class="bulletin-embed" src="IAPT_Bulletin_December2026_Anirvan.pdf" title="December IAPT bulletin about the camp" loading="lazy"></iframe>
+    </div>
+  </section>
+  <section class="old-city-section" id="old-city" aria-labelledby="old-city-title">
+    <div class="wrap old-city-inner">
+      <div>
+        <p class="eyebrow section-label">Our neighbourhood</p>
+        <h2 id="old-city-title">The Lights in Front,<br>the Lanes Behind</h2>
+        <p class="old-city-subtitle">A walk through the Old City with the children who live in it</p>
+      </div>
+      <div class="old-city-copy">
+        <p>Every traveller to Ahmedabad's Old City arrives at the same places. They photograph the stone jali of Sidi Saiyyed's Mosque. They find the bus terminus at Lal Darwaja and look for a table at Lucky. The tea stall is famously built around old graves, with marble tombstones for tables. They may even stay at House of MG, the heritage hotel beside the Sidi Saiyad Jali. Then they leave, and the city in their pictures is a set of landmarks.</p>
+        <p>I teach just behind them.</p>
+        <p>Walk a few steps off the lit road, past the market and the hotel gate, and the lanes narrow. Here are the homes of my students, around Manek Chowk, Ahmed Shah, Teen Darwaja and Lal Darwaja. Some families have lived in the same lanes for four generations, behind landmarks the world comes to see.</p>
+        <p>Most of my students are the first in their families to go to school. Their parents do odd jobs. Some run stalls. Some studied in the very school where I now teach, and are still doing petty work. Whatever the adults in their lives may have wished for, the road to higher education was never marked out for them. There is no playground in these lanes, and the children sometimes borrow our school ground just to run.</p>
+        <p>What strikes me most is that these children live inside one of the most patterned places in India, and nobody has told them.</p>
+        <p>The jali is geometry cut in stone. The arches of the mosque repeat in perfect symmetry. The old restaurants and the lanes between them are full of repeating shapes, angles and balance. A child can walk past all this every day for twelve years and never ask why it was built this way.</p>
+        <p>The children are not missing curiosity. They are missing the question.</p>
+        <p>That is the whole of what I am trying to do. I want to give them a lens, and I want it to be science. A child who learns to ask why a jali lets in light but keeps out heat, or how a dome stays up, has started to read her own neighbourhood. She can begin to lead her own learning instead of waiting for someone to tell her what to study.</p>
+        <p>I know this is not new. Teachers have done inquiry-based learning for a long time. But nobody has done it for these children, in these lanes, with their street as the first laboratory. If we start with what is already around them, the telescope, the experiments and the Fermi problems will feel like theirs.</p>
+        <p>I don't know which of my students will go on to a famous institute. I hope one or two do, and I hope they become the first in their family's long story to reach a place like that. If that happens, I would like it to begin the way travellers' stories do, with a question about something right in front of them.</p>
+      </div>
     </div>
   </section>
   <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
