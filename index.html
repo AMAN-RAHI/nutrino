@@ -95,7 +95,7 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .fundraising-raised-label,.fundraising-goal-label {display:block;color:var(--muted);font:600 .76rem/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .fundraising-goal {text-align:right;font:500 clamp(1.35rem,2.4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em}
 .fundraising-progress {position:relative;display:block;width:100%;height:22px;border:1px solid #30445e;border-radius:20px;overflow:hidden;background-color:#101e32;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.5px),radial-gradient(circle,#9bb9e7 0 .8px,transparent 1.4px);background-position:4px 3px,17px 9px;background-size:28px 18px,37px 22px}
-.fundraising-progress-fill {position:absolute;inset:0 auto 0 0;width:33.51%;min-width:18px;border-radius:20px;background:linear-gradient(90deg,#5b397f 0%,#356eaa 66%,#e8a94f 100%);box-shadow:0 0 12px #80b8ff65,inset 0 0 8px #fff3;transition:width 1.8s cubic-bezier(.22,.72,.28,1)}
+.fundraising-progress-fill {position:absolute;inset:0 auto 0 0;width:70.01%;min-width:18px;border-radius:20px;background:linear-gradient(90deg,#5b397f 0%,#356eaa 66%,#e8a94f 100%);box-shadow:0 0 12px #80b8ff65,inset 0 0 8px #fff3;transition:width 1.8s cubic-bezier(.22,.72,.28,1)}
 .fundraising-progress-fill::before,.fundraising-progress-fill::after {content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(circle at 20% 35%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 68% 68%,#fff2b0 0 1px,transparent 1.7px),radial-gradient(circle at 88% 24%,#fff 0 .8px,transparent 1.5px);background-size:43px 22px,59px 22px,67px 22px;opacity:.8;animation:fundraising-stars 3.2s linear infinite}
 .fundraising-progress-fill::after {background-position:19px 7px,31px 0,7px 13px;opacity:.55;animation-duration:4.7s;animation-direction:reverse}
 .fundraising-pluto-marker {position:absolute;z-index:2;top:0;bottom:0;left:32.35%;width:2px;background:#fff0a8;box-shadow:0 0 7px #ffe57d}
@@ -403,18 +403,18 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       <div class="fundraising-progress-card">
         <!-- Update the raised amount, progress value, percentage and remaining amount manually. -->
         <div class="fundraising-amounts">
-          <div><span class="fundraising-raised-label">Raised so far (INR)</span><strong class="fundraising-raised" data-raised="6702">₹6,702</strong></div>
+          <div><span class="fundraising-raised-label">Raised so far (INR)</span><strong class="fundraising-raised" data-raised="14002">₹14,002</strong></div>
           <div class="fundraising-goal"><span class="fundraising-goal-label">Goal (INR)</span><strong>₹20,000</strong></div>
         </div>
-        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising progress from Earth’s orbit toward the heliopause" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="6702" aria-valuetext="₹6,702 of ₹20,000 raised, 33.51 percent; just beyond Pluto"><div class="fundraising-progress-fill" style="width:0"><span class="fundraising-rocket" aria-hidden="true">🚀</span></div><span class="fundraising-pluto-marker" aria-hidden="true"></span></div>
+        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising progress from Earth’s orbit toward the heliopause" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="14002" aria-valuetext="₹14,002 of ₹20,000 raised, 70.01 percent; past Pluto and heading toward the heliopause"><div class="fundraising-progress-fill" style="width:0"><span class="fundraising-rocket" aria-hidden="true">🚀</span></div><span class="fundraising-pluto-marker" aria-hidden="true"></span></div>
         <div class="fundraising-distance-scale" role="group" aria-label="Approximate distances from the Sun">
           <div><strong>🔭 Earth’s orbit</strong><span>1 AU · mission start</span></div>
           <div><strong>Pluto</strong><span>~39.5 AU</span></div>
           <div><strong>Heliopause</strong><span>~120 AU · interstellar boundary</span></div>
         </div>
-        <p class="fundraising-distance-note">1 AU is about 150 million km. At 33.51% progress, our scale marker is ~40.9 AU from the Sun—just past Pluto. The heliopause’s distance varies; the map is a linear guide, not a flight path.</p>
+        <p class="fundraising-distance-note">1 AU is about 150 million km. At 70.01% progress, our scale marker is ~84.3 AU from the Sun—past Pluto and heading toward the heliopause. Its distance varies; the map is a linear guide, not a flight path.</p>
         <p class="fundraising-checkpoint"><strong>Milestone reached: Pluto!</strong> Our telescope-powered mission has passed the ~39.5 AU waypoint.</p>
-        <div class="fundraising-progress-meta"><span>₹13,298 to go</span><span class="fundraising-percent">33.51% funded</span></div>
+        <div class="fundraising-progress-meta"><span>₹5,998 to go</span><span class="fundraising-percent">70.01% funded</span></div>
         <div class="fundraising-action">
           <p class="fundraising-update-note">Fundraising status is updated manually every 24 hours.</p>
           <a class="button primary" href="#donate">Help us reach the target</a>
@@ -522,7 +522,7 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
     <div><p class="eyebrow section-label">The budget</p><h2 id="budget-title">Where your<br> money goes</h2><p class="section-copy">We’re raising ₹20,000 to equip the club and help students get beyond the classroom.</p>
       <h3 class="promise-heading">My promise</h3><p class="promise">We’ll post a spending summary showing what we bought. We’ll share photos in our updates only with parent and school consent.</p></div>
     <div class="ledger"><h3>What the fund will cover</h3><ul>
-      <li>A shared telescope</li><li>DIY science and rocket kits</li><li>Materials for low-cost experiments</li><li>Science and astronomy books</li><li>Printing learning resources and Fermi problems</li><li>Transport for exposure visits</li><li>A buffer for platform and payment fees</li>
+      <li>A shared telescope</li><li>DIY science and rocket kits</li><li>Materials for low-cost experiments</li><li>Science and astronomy books</li><li>Printing learning resources and Fermi problems</li><li>Transport for exposure visits</li>
     </ul><div class="ledger-total"><span>Fundraising goal</span><strong>₹20,000</strong></div></div>
   </section>
   <section class="support-section" id="donate" aria-labelledby="support-title"><div class="wrap support-layout">
@@ -549,7 +549,7 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       started = true;
       const target = Number(amount.dataset.raised);
       const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-      fill.style.width = '33.51%';
+      fill.style.width = '70.01%';
       if (reduceMotion) {
         amount.textContent = `₹${target.toLocaleString('en-IN')}`;
         return;
