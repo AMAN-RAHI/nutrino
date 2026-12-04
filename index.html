@@ -98,12 +98,17 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .fundraising-progress-fill {position:absolute;inset:0 auto 0 0;width:70.01%;min-width:18px;border-radius:20px;background:linear-gradient(90deg,#5b397f 0%,#356eaa 66%,#e8a94f 100%);box-shadow:0 0 12px #80b8ff65,inset 0 0 8px #fff3;transition:width 1.8s cubic-bezier(.22,.72,.28,1)}
 .fundraising-progress-fill::before,.fundraising-progress-fill::after {content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(circle at 20% 35%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 68% 68%,#fff2b0 0 1px,transparent 1.7px),radial-gradient(circle at 88% 24%,#fff 0 .8px,transparent 1.5px);background-size:43px 22px,59px 22px,67px 22px;opacity:.8;animation:fundraising-stars 3.2s linear infinite}
 .fundraising-progress-fill::after {background-position:19px 7px,31px 0,7px 13px;opacity:.55;animation-duration:4.7s;animation-direction:reverse}
-.fundraising-pluto-marker {position:absolute;z-index:2;top:0;bottom:0;left:32.35%;width:2px;background:#fff0a8;box-shadow:0 0 7px #ffe57d}
-.fundraising-rocket {position:absolute;top:50%;right:2px;z-index:1;font-size:15px;line-height:1;filter:drop-shadow(0 0 4px #fff8);transform:translateY(-50%);animation:fundraising-rocket-float .55s ease-in-out infinite alternate}
-.fundraising-distance-scale {display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;margin-top:13px;padding-top:12px;border-top:1px solid #c9ccba}
-.fundraising-distance-scale>div {min-width:0}
-.fundraising-distance-scale>div:nth-child(2) {text-align:center}
-.fundraising-distance-scale>div:last-child {text-align:right}
+.fundraising-pluto-marker,.fundraising-heliopause-marker {position:absolute;z-index:2;top:0;bottom:0;width:2px}
+.fundraising-pluto-marker {left:22.78%;background:#fff0a8;box-shadow:0 0 7px #ffe57d}
+.fundraising-heliopause-marker {left:70.41%;background:#9ee5ff;box-shadow:0 0 7px #9ee5ff}
+.fundraising-voyager {position:absolute;top:50%;right:1px;z-index:3;width:28px;height:22px;color:#ffe4a3;filter:drop-shadow(0 0 4px #fff8);transform:translateY(-50%);animation:fundraising-voyager-drift .8s ease-in-out infinite alternate}
+.fundraising-voyager svg {display:block;width:100%;height:100%}
+.fundraising-distance-scale {position:relative;height:79px;margin-top:12px;padding-top:8px;border-top:1px solid #c9ccba}
+.fundraising-distance-scale>div {position:absolute;min-width:0}
+.fundraising-distance-scale>div:first-child {top:8px;left:0;text-align:left}
+.fundraising-distance-scale>div:nth-child(2) {top:44px;left:22.78%;transform:translateX(-50%);text-align:center}
+.fundraising-distance-scale>div:nth-child(3) {top:8px;left:70.41%;transform:translateX(-50%);text-align:center}
+.fundraising-distance-scale>div:last-child {top:44px;right:0;text-align:right}
 .fundraising-distance-scale strong,.fundraising-distance-scale span {display:block}
 .fundraising-distance-scale strong {font:600 .75rem/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .fundraising-distance-scale span,.fundraising-distance-note {color:var(--muted);font-size:.82rem;line-height:1.45}
@@ -111,8 +116,8 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .fundraising-checkpoint {margin-top:12px;padding:9px 12px;border:1px solid #d5c28a;background:#fff9df;color:#3a3b32;font-size:.9rem;line-height:1.5}
 .fundraising-checkpoint strong {color:#75552a}
 @keyframes fundraising-stars {to {background-position:43px 0,59px 0,67px 0}}
-@keyframes fundraising-rocket-float {to {translate:0 -3px}}
-@media (prefers-reduced-motion:reduce) {.fundraising-progress-fill::before,.fundraising-progress-fill::after,.fundraising-rocket {animation:none}.fundraising-progress-fill {transition:none}}
+@keyframes fundraising-voyager-drift {to {translate:0 -2px}}
+@media (prefers-reduced-motion:reduce) {.fundraising-progress-fill::before,.fundraising-progress-fill::after,.fundraising-voyager {animation:none}.fundraising-progress-fill {transition:none}}
 .fundraising-progress-meta {display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;color:var(--muted);font-size:.94rem}
 .fundraising-percent {color:var(--ink);font-weight:700}
 .fundraising-update-note {margin-top:8px;color:var(--muted);font-size:.86rem}
@@ -289,8 +294,7 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   .fundraising-progress-inner {grid-template-columns:1fr;gap:20px;padding-block:31px}
   .fundraising-progress-inner h2 {font-size:2rem}
   .fundraising-progress-card {padding:19px}
-  .fundraising-distance-scale {gap:6px}
-  .fundraising-distance-scale strong {font-size:.67rem}
+  .fundraising-distance-scale strong {font-size:.62rem;letter-spacing:.01em}
   .fundraising-distance-scale span,.fundraising-distance-note {font-size:.78rem}
   .fundraising-action {align-items:flex-start;flex-direction:column}
   .fundraising-action .button {width:100%}
@@ -398,7 +402,7 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       <div>
         <p class="eyebrow section-label">Fundraising update</p>
         <h2 id="fundraising-progress-title">Our telescope opens a window to the universe.</h2>
-        <p class="fundraising-progress-copy">The telescope stays with our students on Earth; it’s their way to explore planets, stars and galaxies. We’re turning this fundraiser into a playful mission from Earth’s orbit, past Pluto, to the heliopause—the changing boundary where the solar wind meets interstellar space.</p>
+        <p class="fundraising-progress-copy">The telescope stays with our students on Earth; it’s their way to explore planets, stars and galaxies. We’re turning this fundraiser into a playful Voyager-inspired mission from Earth’s orbit, past Pluto and the heliopause, toward Voyager 1.</p>
       </div>
       <div class="fundraising-progress-card">
         <!-- Update the raised amount, progress value, percentage and remaining amount manually. -->
@@ -406,14 +410,15 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
           <div><span class="fundraising-raised-label">Raised so far (INR)</span><strong class="fundraising-raised" data-raised="14002">₹14,002</strong></div>
           <div class="fundraising-goal"><span class="fundraising-goal-label">Goal (INR)</span><strong>₹20,000</strong></div>
         </div>
-        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising progress from Earth’s orbit toward the heliopause" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="14002" aria-valuetext="₹14,002 of ₹20,000 raised, 70.01 percent; past Pluto and heading toward the heliopause"><div class="fundraising-progress-fill" style="width:0"><span class="fundraising-rocket" aria-hidden="true">🚀</span></div><span class="fundraising-pluto-marker" aria-hidden="true"></span></div>
-        <div class="fundraising-distance-scale" role="group" aria-label="Approximate distances from the Sun">
-          <div><strong>🔭 Earth’s orbit</strong><span>1 AU · mission start</span></div>
+        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising mission progress on a scale from Earth to Voyager 1" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="14002" aria-valuetext="₹14,002 of ₹20,000 raised, 70.01 percent; 119.3 AU on the scale, past Pluto and just short of the heliopause, with Voyager 1 at about 170 AU"><div class="fundraising-progress-fill" style="width:0"><span class="fundraising-voyager" aria-hidden="true"><svg viewBox="0 0 32 24" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><path d="M2 3Q10 4 17 11q2 2 1 5-9 0-14-6Q2 7 2 3Z" fill="#b88734"/><path d="M4 5q6 4 12 9m-1-2 5 2 4-3m-4 3v4m3-4 4 1 1-3m-8 6 3 2" /><rect x="18" y="13" width="6" height="5" rx="1" fill="#d8ae4a"/><path d="m21 18 3 3" /><rect x="23" y="20" width="6" height="3" rx=".7" fill="#d8ae4a"/></g></svg></span></div><span class="fundraising-pluto-marker" aria-hidden="true"></span><span class="fundraising-heliopause-marker" aria-hidden="true"></span></div>
+        <div class="fundraising-distance-scale" role="group" aria-label="Approximate distances from the Sun on a linear scale">
+          <div><strong>Earth’s orbit</strong><span>1 AU · start</span></div>
           <div><strong>Pluto</strong><span>~39.5 AU</span></div>
-          <div><strong>Heliopause</strong><span>~120 AU · interstellar boundary</span></div>
+          <div><strong>Heliopause</strong><span>~120 AU</span></div>
+          <div><strong>Voyager 1</strong><span>~170 AU · probe</span></div>
         </div>
-        <p class="fundraising-distance-note">1 AU is about 150 million km. At 70.01% progress, our scale marker is ~84.3 AU from the Sun—past Pluto and heading toward the heliopause. Its distance varies; the map is a linear guide, not a flight path.</p>
-        <p class="fundraising-checkpoint"><strong>Status: Beyond Pluto!</strong> We’ve crossed Pluto’s ~39.5 AU waypoint and are heading toward the heliopause.</p>
+        <p class="fundraising-distance-note">For this playful linear guide, the marker advances from 1 AU (Earth’s orbit) to about 170 AU (Voyager 1). At 70.01% funded, it reaches ~119.3 AU—past Pluto and just short of the heliopause (~120 AU). This is a fundraising scale, not Voyager 1’s real-time position.</p>
+        <p class="fundraising-checkpoint"><strong>Status: Past Pluto, nearing the heliopause!</strong> We’ve crossed Pluto’s ~39.5 AU waypoint and are approaching the ~120 AU boundary.</p>
         <div class="fundraising-progress-meta"><span>₹5,998 to go</span><span class="fundraising-percent">70.01% funded</span></div>
         <div class="fundraising-action">
           <p class="fundraising-update-note">Fundraising status is updated manually every 24 hours.</p>
