@@ -10,7 +10,6 @@ goal, and provides ways to support the club. 🌌
 - 📱 Responsive, single-page layout with sections for the story, photo gallery,
   club plan, budget, and support.
 - 📈 Fundraising progress in INR, manually updated every 24 hours in `index.html`.
-- 👀 Public site-wide page-view count powered by GoatCounter.
 - 🖼️ Interactive photo viewer with previous/next navigation.
 - 💳 UPI QR code and payment link, plus expandable bank-transfer details.
 - 🔗 Optional sharing and copy-to-clipboard controls.
@@ -32,10 +31,9 @@ photo gallery, budget, and support options in a responsive, accessible page.
 └── images/                            # Project photos and UPI QR image
 ```
 
-The site uses plain HTML, CSS, and JavaScript with no build step. The visitor
-counter uses GoatCounter; enable public visitor counts in its site settings.
-Keep the `images/` directory alongside `index.html`; the page refers to images
-using relative paths.
+The site uses plain HTML, CSS, and JavaScript. It has no build step or
+third-party runtime dependencies. Keep the `images/` directory alongside
+`index.html`; the page refers to images using relative paths.
 
 ## 📞 Contact
 - **👨‍💻 Developer**: Chiranjit Mandal

@@ -124,13 +124,6 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .fundraising-action {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
 .fundraising-action .fundraising-update-note {margin-top:0}
 .fundraising-action .button {min-height:44px;white-space:nowrap}
-.visitor-count-section {background:#f0efe4;border-block:1px solid var(--line)}
-.visitor-count-inner {display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:32px}
-.visitor-count-inner h2 {font-size:clamp(1.7rem,2.7vw,2.25rem)}
-.visitor-count-copy {margin-top:8px;color:var(--muted);font-size:.9rem}
-.visitor-count-card {min-width:252px;padding:15px 20px;background:var(--sheet);border:1px solid var(--line);text-align:center}
-.visitor-count-embed {display:block;width:200px;height:80px;max-width:100%;margin-inline:auto;border:0}
-.visitor-count-status {color:var(--muted);font-size:.75rem;line-height:1.4}
 .section {padding-block:clamp(63px,6.6vw,100px)}
 .letter-layout,.budget-layout,.plan-layout {display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(50px,8.8vw,132px);align-items:start}
 .old-city-section {background:#e6eadf;border-block:1px solid #d1d8c7}
@@ -301,8 +294,6 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   .fundraising-progress-inner {grid-template-columns:1fr;gap:20px;padding-block:31px}
   .fundraising-progress-inner h2 {font-size:2rem}
   .fundraising-progress-card {padding:19px}
-  .visitor-count-inner {align-items:stretch;flex-direction:column;gap:16px;padding-block:25px}
-  .visitor-count-card {min-width:0}
   .fundraising-distance-scale strong {font-size:.62rem;letter-spacing:.01em}
   .fundraising-distance-scale span,.fundraising-distance-note {font-size:.78rem}
   .fundraising-action {align-items:flex-start;flex-direction:column}
@@ -436,19 +427,6 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       </div>
     </div>
   </section>
-  <section class="visitor-count-section" aria-labelledby="visitor-count-title">
-    <div class="wrap visitor-count-inner">
-      <div>
-        <p class="eyebrow section-label">Site visitors</p>
-        <h2 id="visitor-count-title">Thanks for being part of our journey.</h2>
-        <p class="visitor-count-copy">Page views counted from when this counter goes live. The total may take up to four hours to refresh.</p>
-      </div>
-      <div class="visitor-count-card">
-        <iframe class="visitor-count-embed" src="https://nutrino.goatcounter.com/counter/TOTAL.html" title="Total site page views from GoatCounter" width="200" height="80" loading="eager" referrerpolicy="no-referrer"></iframe>
-        <p class="visitor-count-status">GoatCounter updates this total periodically; it may take up to four hours to refresh.</p>
-      </div>
-    </div>
-  </section>
   <section class="section wrap letter-layout" id="story" aria-labelledby="letter-title">
     <div class="letter-heading">
       <p class="eyebrow section-label">From my classroom</p>
@@ -562,7 +540,6 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
 <footer><div class="wrap footer-inner"><a class="wordmark" href="#top" aria-label="Nutrino, back to top"><img class="brand-logo" src="images/nutrino-logo.svg?v=20261129" alt="" width="820" height="300"></a><p>Republic High School <span>·</span> Ahmedabad</p><a class="text-link" href="#top">Back to top</a></div></footer>
 <dialog id="album" aria-label="Field photo viewer"><div class="album-bar"><span class="eyebrow">Field photos</span><button type="button" class="icon-button" data-gallery-close aria-label="Close photo viewer"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div><figure><img alt=""><figcaption></figcaption></figure><div class="album-nav"><button type="button" class="icon-button" data-gallery-prev aria-label="Previous photo"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-prev"></use></svg></button><span data-gallery-count aria-live="polite"></span><button type="button" class="icon-button" data-gallery-next aria-label="Next photo"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></button></div></dialog>
 <div class="toast" id="action-status" role="status" aria-live="polite"></div>
-<script data-goatcounter="https://nutrino.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (() => {
   function animateFundraising() {
