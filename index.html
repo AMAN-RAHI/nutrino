@@ -128,9 +128,8 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .visitor-count-inner {display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:32px}
 .visitor-count-inner h2 {font-size:clamp(1.7rem,2.7vw,2.25rem)}
 .visitor-count-copy {margin-top:8px;color:var(--muted);font-size:.9rem}
-.visitor-count-card {min-width:220px;padding:15px 20px;background:var(--sheet);border:1px solid var(--line);text-align:center}
-.visitor-count-label {display:block;color:var(--muted);font:600 .72rem/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.visitor-count-value {display:block;margin:2px 0;color:var(--rust);font:500 clamp(2rem,4vw,2.8rem)/1.15 var(--display);font-variant-numeric:tabular-nums}
+.visitor-count-card {min-width:252px;padding:15px 20px;background:var(--sheet);border:1px solid var(--line);text-align:center}
+.visitor-count-embed {display:block;width:200px;height:80px;max-width:100%;margin-inline:auto;border:0}
 .visitor-count-status {color:var(--muted);font-size:.75rem;line-height:1.4}
 .section {padding-block:clamp(63px,6.6vw,100px)}
 .letter-layout,.budget-layout,.plan-layout {display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(50px,8.8vw,132px);align-items:start}
@@ -445,9 +444,8 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
         <p class="visitor-count-copy">Page views counted from when this counter goes live. The total may take up to four hours to refresh.</p>
       </div>
       <div class="visitor-count-card">
-        <span class="visitor-count-label">Total page views</span>
-        <output class="visitor-count-value" id="visitor-count-value" aria-live="polite">Loading…</output>
-        <p class="visitor-count-status" id="visitor-count-status" role="status">Connecting to visitor counter…</p>
+        <iframe class="visitor-count-embed" src="https://nutrino.goatcounter.com/counter/TOTAL.html" title="Total site page views from GoatCounter" width="200" height="80" loading="eager" referrerpolicy="no-referrer"></iframe>
+        <p class="visitor-count-status">GoatCounter updates this total periodically; it may take up to four hours to refresh.</p>
       </div>
     </div>
   </section>
@@ -565,37 +563,6 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
 <dialog id="album" aria-label="Field photo viewer"><div class="album-bar"><span class="eyebrow">Field photos</span><button type="button" class="icon-button" data-gallery-close aria-label="Close photo viewer"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div><figure><img alt=""><figcaption></figcaption></figure><div class="album-nav"><button type="button" class="icon-button" data-gallery-prev aria-label="Previous photo"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-prev"></use></svg></button><span data-gallery-count aria-live="polite"></span><button type="button" class="icon-button" data-gallery-next aria-label="Next photo"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></button></div></dialog>
 <div class="toast" id="action-status" role="status" aria-live="polite"></div>
 <script data-goatcounter="https://nutrino.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>
-(() => {
-  const countOutput = document.querySelector('#visitor-count-value');
-  const countStatus = document.querySelector('#visitor-count-status');
-  if (!countOutput || !countStatus) return;
-
-  fetch('https://nutrino.goatcounter.com/counter/TOTAL.json', {
-    headers: { Accept: 'application/json' }
-  })
-    .then(response => {
-      if (!response.ok) throw new Error(`Visitor counter returned HTTP ${response.status}`);
-      return response.json();
-    })
-    .then(data => {
-      if (typeof data.count !== 'string' || !/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(data.count)) {
-        throw new TypeError('Visitor counter returned an invalid total');
-      }
-
-      const total = Number(data.count.replace(/,/g, ''));
-      if (!Number.isSafeInteger(total)) throw new RangeError('Visitor count is outside the safe integer range');
-
-      countOutput.textContent = total.toLocaleString('en-IN');
-      countStatus.textContent = 'Total page views recorded by GoatCounter.';
-    })
-    .catch(error => {
-      countOutput.textContent = 'Unavailable';
-      countStatus.textContent = 'Enable public visitor counts in GoatCounter settings, or try again later.';
-      console.warn('Unable to load the public visitor count:', error);
-    });
-})();
-</script>
 <script>
 (() => {
   function animateFundraising() {
