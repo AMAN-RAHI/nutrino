@@ -170,6 +170,40 @@ details[open]>summary>.icon {transform:rotate(45deg)}
 .extra-gallery img {aspect-ratio:4/3}
 .extra-gallery figcaption {margin-top:6px;font-size:.9rem}
 .section-copy {margin-top:18px;max-width:36ch}
+.xplore-feature {padding-block:clamp(42px,5vw,70px)}
+.xplore-card {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);align-items:center;gap:clamp(28px,5vw,72px);overflow:hidden;padding:clamp(27px,5vw,65px);background:#263b34;color:#fffdf1;border:1px solid #4f6257}
+.xplore-card::before {content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 83% 48%,#a97b5b4a 0,transparent 37%),radial-gradient(circle at 12% 13%,#fff9 0 .7px,transparent 1.4px),radial-gradient(circle at 45% 77%,#fff8 0 .8px,transparent 1.5px),radial-gradient(circle at 71% 21%,#fff8 0 .7px,transparent 1.4px),radial-gradient(circle at 91% 76%,#fff8 0 .8px,transparent 1.5px)}
+.xplore-copy {position:relative;z-index:1}
+.xplore-card .section-label {color:#eac49e}
+.xplore-card h2 {max-width:11ch;font-size:clamp(2.35rem,4.2vw,4rem);color:#fffdf1}
+.xplore-card .section-copy {max-width:47ch;color:#edeedf}
+.xplore-mission-board {margin-top:24px;padding:13px 15px;border:1px solid #dfe4d543;background:#ffffff08}
+.xplore-mission-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 8px}
+.xplore-mission-heading span {font:600 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#f0d7b5}
+.xplore-mission-heading strong {font:600 .65rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#d7ded7}
+.xplore-mission-list {margin:0;padding:0;list-style:none}
+.xplore-mission-list li {display:grid;grid-template-columns:32px minmax(0,1fr) max-content;align-items:center;gap:11px;min-height:59px;padding:8px 4px;border-top:1px solid #ffffff27}
+.xplore-mission-number {position:relative;display:grid;place-items:center;width:30px;height:30px;border:1px solid #eac49e;border-radius:50%;color:#f0d7b5;font:600 .72rem var(--mono)}
+.xplore-mission-list li:not(:last-child) .xplore-mission-number::after {content:"";position:absolute;top:29px;left:50%;height:28px;border-left:1px dashed #eac49e80}
+.xplore-mission-copy strong,.xplore-mission-copy span {display:block}
+.xplore-mission-copy strong {font:500 1.08rem/1.25 var(--display);color:#fffdf1}
+.xplore-mission-copy span {margin-top:2px;color:#d7ded7;font-size:.8rem;line-height:1.35}
+.xplore-mission-tag {padding:4px 7px;border:1px solid #eac49e70;color:#f0d7b5;font:600 .58rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.xplore-action {display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:27px}
+.xplore-action .button {min-height:48px}
+.xplore-smallprint {color:#d7ded7;font-size:.86rem}
+.xplore-art {position:relative;display:grid;place-items:center;min-height:320px}
+.xplore-orbit {position:absolute;width:min(88%,330px);aspect-ratio:1;border:1px solid #e8c99a75;border-radius:50%;transform:rotate(-25deg) scaleY(.62)}
+.xplore-orbit::after {content:"";position:absolute;inset:17%;border:1px solid #dfe4d543;border-radius:50%}
+.xplore-orbit-two {width:min(72%,270px);border-color:#dfe4d54d;transform:rotate(48deg) scaleY(.62)}
+.xplore-planet {position:relative;display:grid;place-items:center;width:clamp(105px,11vw,148px);aspect-ratio:1;border:1px solid #f3d09b;background:radial-gradient(circle at 33% 28%,#f0d5aa 0 3%,#cb9361 5%,#8c5841 53%,#35483d 100%);border-radius:50%;box-shadow:0 0 45px #e6b27742,inset -15px -11px 22px #172a26}
+.xplore-planet .icon {width:35%;height:35%;color:#fff3dc}
+.xplore-orbit-dot {position:absolute;top:17%;right:22%;width:13px;height:13px;border:2px solid #263b34;border-radius:50%;background:#edc58e;box-shadow:0 0 0 4px #edc58e30,0 0 16px #edc58e}
+.xplore-art-note {position:absolute;right:0;bottom:15%;padding:12px 15px;background:#fffdf1;color:var(--ink);border:1px solid #e2d5bd;box-shadow:0 5px 16px #101e1933;transform:rotate(2deg)}
+.xplore-art-note span,.xplore-art-note strong {display:block}
+.xplore-art-note span {font:600 .69rem var(--mono);letter-spacing:.09em;color:var(--rust);text-transform:uppercase}
+.xplore-art-note strong {margin-top:4px;font:500 1.12rem/1.25 var(--display)}
+.xplore-art-tag {position:absolute;left:0;top:15%;padding:8px 11px;border:1px solid #eac49e79;background:#263b34;color:#f1d5b1;font:600 .69rem var(--mono);letter-spacing:.07em;text-transform:uppercase}
 .plan-layout {grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
 .notebook {max-width:370px;margin-top:31px;background:#f3edcf;border-left:3px solid #b9a773;padding:20px 22px 21px}
 .notebook>.icon {color:#716a42;width:22px;height:22px;margin-bottom:10px}
@@ -263,6 +297,8 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   .print figcaption {min-height:44px;font-size:1.02rem}
   .letter-layout,.plan-layout,.budget-layout,.name-inner,.support-layout {gap:39px}
   .intro {font-size:1.04rem}
+  .xplore-card {grid-template-columns:minmax(0,1fr) minmax(230px,.78fr);gap:24px;padding:35px}
+  .xplore-art {min-height:280px}
 }
 @media (max-width:760px) {
   .wrap {width:calc(100% - 40px)}
@@ -299,6 +335,11 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   .fundraising-action {align-items:flex-start;flex-direction:column}
   .fundraising-action .button {width:100%}
   .letter-layout,.plan-layout,.budget-layout,.name-inner,.support-layout {grid-template-columns:1fr;gap:26px}
+  .xplore-card {grid-template-columns:1fr;gap:8px;padding:27px}
+  .xplore-card h2 {max-width:14ch}
+  .xplore-art {min-height:235px}
+  .xplore-art-note {right:4%;bottom:10%}
+  .xplore-art-tag {left:4%;top:10%}
   .old-city-inner {padding-block:42px}
   .old-city-summary {gap:14px}
   .old-city-summary>.icon {width:34px;height:34px;padding:7px}
@@ -342,6 +383,9 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   .facts dt {font-size:.74rem}
   .facts dd {font-size:1.18rem}
   .primary {padding-inline:15px}
+  .xplore-card {padding:23px 19px}
+  .xplore-badges {grid-template-columns:1fr;gap:10px}
+  .xplore-art {min-height:215px}
   .feature-gallery h3 {font-size:1.29rem}
   .globe figcaption p,.camp figcaption p {font-size:.94rem}
   .payment-body {align-items:start;gap:14px}
@@ -501,15 +545,35 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
 <details><summary>Meet people who work in science<svg class="icon " aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></summary><p>We’ll invite scientists and university students to talk with us and plan visits to Gujarat Science City and VASCSC. Students will get to ask about scholarships and admissions, too.</p></details>
 <details><summary>A path beyond the club<svg class="icon " aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></summary><p>In the first years, we’ll make time to explore. Students who want to take a question further can work towards science fairs, the National Children’s Science Congress and the Olympiads.</p></details></div>
   </section>
-  <section class="section wrap letter-layout" id="xplore" aria-labelledby="xplore-title">
-    <div>
-      <p class="eyebrow section-label">A tool for curious students</p>
-      <h2 id="xplore-title">Explore Olympiad pathways</h2>
-      <p class="section-copy">Not sure where to begin? Choose a class, interests and optional subject scores to explore Indian Olympiad pathways and find official preparation resources.</p>
-    </div>
-    <div>
-      <p class="section-copy" style="margin-top:0">A starting point for a conversation—not an eligibility checker or a measure of what a student can achieve. Check each organiser’s current rules.</p>
-      <a class="button primary" href="xplore/" target="_blank" rel="noopener">Open the Xplore tool <span aria-hidden="true">→</span></a>
+  <section class="xplore-feature" id="xplore" aria-labelledby="xplore-title">
+    <div class="wrap">
+      <div class="xplore-card">
+        <div class="xplore-copy">
+          <p class="eyebrow section-label">Nutrino field guide · Xplore</p>
+          <h2 id="xplore-title">Find a path through what you love.</h2>
+          <p class="section-copy">Choose your class and interests to explore Indian Olympiad pathways, find official preparation resources, and try a Fermi challenge that grows from beginner to advanced.</p>
+          <div class="xplore-mission-board" role="group" aria-label="Three-stop Xplore mission map">
+            <div class="xplore-mission-heading"><span>Your mission map</span><strong>3 checkpoints</strong></div>
+            <ol class="xplore-mission-list">
+              <li><span class="xplore-mission-number">01</span><span class="xplore-mission-copy"><strong>Choose your curiosity</strong><span>Pick the ideas you want to explore</span></span><span class="xplore-mission-tag">Scout</span></li>
+              <li><span class="xplore-mission-number">02</span><span class="xplore-mission-copy"><strong>Chart a pathway</strong><span>Find Olympiads and official resources</span></span><span class="xplore-mission-tag">Explore</span></li>
+              <li><span class="xplore-mission-number">03</span><span class="xplore-mission-copy"><strong>Crack a Fermi challenge</strong><span>Use hints and work up the levels</span></span><span class="xplore-mission-tag">Solve</span></li>
+            </ol>
+          </div>
+          <div class="xplore-action">
+            <a class="button primary" href="xplore/index.html" target="_blank" rel="noopener">Start your mission <span aria-hidden="true">→</span></a>
+            <p class="xplore-smallprint">Free to explore · No account needed</p>
+          </div>
+        </div>
+        <div class="xplore-art" aria-hidden="true">
+          <div class="xplore-orbit xplore-orbit-one"></div>
+          <div class="xplore-orbit xplore-orbit-two"></div>
+          <div class="xplore-planet"><svg class="icon" focusable="false"><use href="#i-orbit"></use></svg></div>
+          <span class="xplore-orbit-dot"></span>
+          <span class="xplore-art-tag">Curiosity → pathways</span>
+          <div class="xplore-art-note"><span>Fermi challenge</span><strong>Beginner → Advanced</strong></div>
+        </div>
+      </div>
     </div>
   </section>
   <section id="meaning" class="name-note" aria-labelledby="name-title"><div class="wrap name-inner"><div class="name-heading"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-orbit"></use></svg><h2 id="name-title">Why “Nutrino”?</h2></div><p>A neutrino is a tiny particle that travels almost at the speed of light. It can pass through matter and carry information from the stars. I chose the name Nutrino because a little curiosity, mentorship and a chance to see something new can travel a long way in a child’s life.</p></div></section>

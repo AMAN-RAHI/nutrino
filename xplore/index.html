@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10253f">
-  <meta name="description" content="A student-friendly guide to Indian Olympiad pathways, interests, strengths and preparation resources for TFI classrooms in Ahmedabad.">
-  <title>Olympiad Pathways | TFI Classroom Ahmedabad</title>
+  <meta name="description" content="A student-friendly guide to Indian Olympiad pathways, interests, strengths and preparation resources.">
+  <title>Olympiad Pathways | Nutrino Xplore</title>
   <style>
     :root {
       --navy: #10253f;
@@ -71,6 +71,25 @@
     .interest-option:has(input:checked) { border-color: #4e9a94; background: #f0f8f7; }
     .interest-option input { margin-top: 4px; accent-color: var(--teal); }
     .score-area { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 21px; }
+    .fermi-card { margin-top: 22px; padding: clamp(17px, 3vw, 24px); background: #f5f9fb; border: 1px solid #cbd9e4; border-radius: var(--radius); }
+    .fermi-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.15rem; }
+    .fermi-card p { margin: 7px 0; color: #536477; font-size: .9rem; }
+    .fermi-focus { max-width: 430px; margin: 14px 0; }
+    .fermi-levels { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .fermi-levels button { border: 1px solid #bdcbd7; border-radius: 999px; padding: 8px 13px; background: white; color: var(--navy); font-size: .84rem; font-weight: 750; }
+    .fermi-levels button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: white; }
+    .fermi-levels button:disabled { cursor: not-allowed; opacity: .48; }
+    .fermi-prompt { padding: 13px 15px; border-left: 4px solid var(--saffron); border-radius: 0 10px 10px 0; background: var(--amber-pale); color: #59431f !important; }
+    .fermi-answer { display: grid; grid-template-columns: minmax(150px, .55fr) 1.45fr; gap: 12px; margin-top: 14px; }
+    .fermi-answer label { display: block; color: var(--navy); font-size: .85rem; font-weight: 750; }
+    .fermi-answer input,.fermi-answer textarea { display: block; width: 100%; margin-top: 5px; border: 1px solid #cbd6e0; border-radius: 10px; padding: 9px 10px; background: white; color: var(--ink); }
+    .fermi-answer textarea { min-height: 76px; resize: vertical; }
+    .fermi-hints { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .fermi-hints details,.fermi-solution { flex: 1 1 230px; padding: 10px 12px; border: 1px solid #dce4eb; border-radius: 10px; background: white; }
+    .fermi-hints summary,.fermi-solution summary { color: var(--navy); font-size: .85rem; font-weight: 750; }
+    .fermi-hints p,.fermi-solution p { margin-bottom: 0; }
+    .fermi-feedback { min-height: 1.5em; margin-top: 12px !important; font-weight: 750; }
+    .fermi-next { margin-top: 8px; }
     .score-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 12px; }
     .score-head h3 { margin: 0; color: var(--navy); font-size: 1.05rem; }
     .score-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
@@ -119,10 +138,6 @@
     .resource-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.05rem; }
     .resource-card p { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
     .resource-card a { display: inline-block; margin: 3px 12px 3px 0; font-weight: 750; font-size: .84rem; }
-    .teacher-panel { margin-top: 24px; padding: 21px; background: #eaf1f6; border: 1px solid #d5e1ea; border-radius: var(--radius); }
-    .teacher-panel h3 { margin: 0 0 7px; color: var(--navy); }
-    .teacher-panel p { margin: 6px 0; color: #4c6073; font-size: .9rem; }
-    .teacher-panel ul { margin: 9px 0 0; padding-left: 20px; color: #4c6073; font-size: .9rem; }
     .footer { background: #10253f; color: #dce7f0; padding: 25px 20px; }
     .footer-inner { width: min(1120px, calc(100% - 0px)); margin: auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: .82rem; }
     .footer strong { color: white; }
@@ -137,11 +152,12 @@
     @media (max-width: 460px) {
       .hero-inner, .shell, .nav { width: min(100% - 28px, 1120px); }
       .interest-grid, .score-grid { grid-template-columns: 1fr; }
+      .fermi-answer { grid-template-columns: 1fr; }
       .program-top { flex-direction: column; }
       .fit { text-align: left; }
     }
     @media print {
-      .hero, .nav-wrap, .form-card, .result-actions, .footer, .teacher-panel, #library, #repository { display: none !important; }
+      .hero, .nav-wrap, .form-card, .result-actions, .footer, #library, #repository { display: none !important; }
       body { background: white; }
       main { padding: 0; }
       #finder { display: block !important; }
@@ -153,7 +169,7 @@
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">TFI Classroom · Ahmedabad</div>
+      <div class="eyebrow">Nutrino Xplore · Ahmedabad</div>
       <h1>Find an Olympiad path that starts with what you love.</h1>
       <p>A practical guide for students and teachers. Match interests and classroom strengths to Indian Olympiad pathways, understand where they can lead, and find free official preparation resources.</p>
       <div class="hero-meta">
@@ -207,6 +223,22 @@
             </div>
           </div>
         </div>
+
+        <section class="fermi-card hidden" id="fermiChallenge" aria-labelledby="fermi-title">
+          <h3 id="fermi-title">Try a Fermi challenge</h3>
+          <p>Use your curiosity to make a thoughtful estimate. Choose a focus, show your assumptions, and work from beginner to advanced. Hints are available at every level; a reasoned estimate within the broad example range unlocks the next level.</p>
+          <div class="fermi-focus">
+            <label for="fermiFocus" class="field-label">Choose an interest for your challenge</label>
+            <select id="fermiFocus"></select>
+          </div>
+          <div id="fermiStage"></div>
+          <div class="actions">
+            <button class="primary" type="button" id="checkFermi">Check my estimate</button>
+            <button class="secondary fermi-next hidden" type="button" id="nextFermi">Continue to the next level</button>
+          </div>
+          <p class="fermi-feedback" id="fermiFeedback" role="status" aria-live="polite"></p>
+          <p class="helper">This is a practice activity, not a test of intelligence. Different assumptions can lead to different reasonable estimates. Your answers stay in this browser.</p>
+        </section>
 
         <div class="score-area">
           <div class="score-head">
@@ -271,23 +303,12 @@
         </div>
       </div>
       <div class="repository-grid" id="resourceGrid"></div>
-      <div class="teacher-panel">
-        <h3>A simple TFI classroom preparation rhythm</h3>
-        <p>Keep preparation exploratory, low-cost and sustainable. A student does not need to prepare for every Olympiad at once.</p>
-        <ul>
-          <li><strong>Weeks 1–2:</strong> Try a few sample problems and discuss which ones make the student curious.</li>
-          <li><strong>Weeks 3–4:</strong> Choose one primary pathway; map the official syllabus to topics already taught in class.</li>
-          <li><strong>Weekly:</strong> Run one problem-solving circle. Ask students to explain their reasoning, not just give the answer.</li>
-          <li><strong>Monthly:</strong> Attempt a small set of past-paper questions, review errors and update the learning plan.</li>
-          <li><strong>Before registration:</strong> Confirm the latest official brochure, age/date-of-birth rules, school requirements, fees, dates and exam-centre arrangements.</li>
-        </ul>
-      </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <div><strong>Olympiad Pathways · TFI Classroom Ahmedabad</strong><br>Student guidance prototype · Version 1.0</div>
+      <div><strong>Nutrino Xplore · Olympiad Pathways</strong><br>Student exploration tool</div>
       <div class="smallprint">This page works locally in the browser and does not send or store student data. Organiser rules change by year; the content snapshot was checked on 9 December 2026. Always defer to the latest official notice.</div>
     </div>
   </footer>
@@ -401,8 +422,82 @@
       { title: "TERI · GREEN Olympiad", desc: "Official eligibility, school registration, sample questions and topics such as climate, waste, water, biodiversity and sustainability.", links: [["GREEN Olympiad", "https://www.teriin.org/olympiad/"], ["FAQs", "https://teriin.org/olympiad/faq.php"], ["School registration", "https://terigreenolympiad.com/"]] }
     ];
 
+    const FERMI_CHALLENGES = {
+      math: {
+        label: "Math puzzles, patterns and proofs",
+        question: "How many notebooks would it take to cover the floor of one classroom?",
+        unit: "notebooks",
+        range: [300, 2000],
+        hints: ["Estimate the floor area and the area of one open notebook using rounded measurements.", "Divide the floor area by the notebook area. Remember to use the same units."],
+        example: "A 6 m × 8 m classroom has about 48 m² of floor. If an open notebook covers about 0.06 m², then 48 ÷ 0.06 is roughly 800 notebooks. Different classroom and notebook sizes change the result."
+      },
+      physics: {
+        label: "Physics, machines and how things move",
+        question: "About how many steps would it take to walk one lap around a school ground?",
+        unit: "steps",
+        range: [80, 800],
+        hints: ["Approximate the ground as a simple shape, such as a rectangle, and estimate its side lengths.", "Find the perimeter, then divide by a typical walking step length (around 0.7 m)."],
+        example: "For a 50 m × 30 m rectangular ground, the perimeter is about 160 m. At roughly 0.7 m per step, 160 ÷ 0.7 is about 230 steps. The actual ground and stride could differ."
+      },
+      chemistry: {
+        label: "Chemistry, materials and reactions",
+        question: "About how many drops of water would fill a 1-litre bottle?",
+        unit: "drops",
+        range: [5000, 50000],
+        hints: ["Convert 1 litre into millilitres.", "Estimate the volume of a drop. A rough everyday estimate is about 0.05 mL per drop."],
+        example: "One litre is 1,000 mL. If a drop is about 0.05 mL, then 1,000 ÷ 0.05 gives about 20,000 drops. Drop size varies with the opening and liquid."
+      },
+      biology: {
+        label: "Biology, people, plants and animals",
+        question: "About how many leaves might a mature tree in a school ground have?",
+        unit: "leaves",
+        range: [1000, 50000],
+        hints: ["Think of a tree as a number of main branches, each with smaller twigs.", "Estimate leaves on a typical twig, then multiply by the number of twigs and branches."],
+        example: "One possible model is 20 main branches × 20 leafy twigs per branch × 20 leaves per twig, or about 8,000 leaves. Tree species, season and pruning can change this a lot."
+      },
+      astronomy: {
+        label: "Space, stars and the universe",
+        question: "Roughly how many stars could someone see across a clear night sky from a dark location?",
+        unit: "stars",
+        range: [500, 6000],
+        hints: ["Start with the rough number of stars visible to the naked eye over the whole sky, then consider what one observer can see.", "Account for the fact that only part of the sky is above the horizon at a time; light pollution and weather reduce visibility."],
+        example: "A dark site may let an observer see a few thousand naked-eye stars over the course of a clear night. From a bright city or through clouds, far fewer may be visible, so location and conditions matter greatly."
+      },
+      computing: {
+        label: "Coding, algorithms and problem-solving",
+        question: "How many different patterns can 12 on/off switches make?",
+        unit: "patterns",
+        range: [3000, 5000],
+        hints: ["Each switch has two possible states: on or off.", "For independent switches, multiply the two choices once per switch: 2 × 2 × ... (12 times)."],
+        example: "Each of 12 switches has 2 states, so the total is 2¹² = 4,096 patterns. This assumes every switch can be set independently."
+      },
+      environment: {
+        label: "Climate, nature and sustainability",
+        question: "About how many litres of rainwater could a school roof collect in a rainy month?",
+        unit: "litres",
+        range: [10000, 80000],
+        hints: ["Estimate the roof area and the total rainfall depth for the month.", "Multiply area by rainfall depth to get cubic metres, then allow for water lost to runoff and collection."],
+        example: "A 100 m² roof receiving 0.5 m of rain gets about 50 m³ of water. If 70% is collected, that is 35 m³, or roughly 35,000 litres. Roof area, rainfall and collection efficiency vary."
+      },
+      science: {
+        label: "Experiments and mixed-science questions",
+        question: "About how many 200 mL cups of water could be filled from a 1,000-litre school tank?",
+        unit: "cups",
+        range: [4000, 6000],
+        hints: ["Convert the tank's litres to millilitres.", "Divide the total millilitres by 200 mL per cup; allow for a little water that cannot be poured out."],
+        example: "1,000 litres is 1,000,000 mL. At 200 mL per cup, that is about 5,000 cups. The usable amount may be lower if some water remains in the tank."
+      }
+    };
+    const FERMI_LEVELS = [
+      { name: "Beginner", prompt: "Make a quick estimate. Identify the quantities you need and state at least one simplifying assumption." },
+      { name: "Intermediate", prompt: "Break the estimate into at least two factors. Use rounded values, show how you combine them, and revise your answer." },
+      { name: "Advanced", prompt: "Estimate a plausible low and high case, then give a central estimate. Explain which assumption changes the result most." }
+    ];
     const scoreIds = { math: "score-math", physics: "score-physics", chemistry: "score-chemistry", biology: "score-biology", computing: "score-computing", environment: "score-environment" };
     let latestReport = "";
+    let activeFermiInterest = "";
+    let fermiLevel = 0;
+    let fermiUnlockedLevel = 0;
 
     function linkList(items) {
       return items.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join("");
@@ -447,6 +542,97 @@
       });
       return scores;
     }
+    function updateFermiChallenge() {
+      const selected = [...document.querySelectorAll('input[name="interest"]:checked')];
+      const section = document.getElementById("fermiChallenge");
+      const focus = document.getElementById("fermiFocus");
+      if (!selected.length) {
+        section.classList.add("hidden");
+        activeFermiInterest = "";
+        fermiLevel = 0;
+        fermiUnlockedLevel = 0;
+        return;
+      }
+
+      const selectedValues = selected.map(input => input.value);
+      const currentFocus = selectedValues.includes(focus.value) ? focus.value : selectedValues[0];
+      focus.innerHTML = selectedValues.map(value => `<option value="${value}">${FERMI_CHALLENGES[value].label}</option>`).join("");
+      focus.value = currentFocus;
+      section.classList.remove("hidden");
+      if (activeFermiInterest !== currentFocus) {
+        activeFermiInterest = currentFocus;
+        fermiLevel = 0;
+        fermiUnlockedLevel = 0;
+      }
+      renderFermiStage();
+    }
+    function renderFermiStage() {
+      const challenge = FERMI_CHALLENGES[activeFermiInterest];
+      const level = FERMI_LEVELS[fermiLevel];
+      const stage = document.getElementById("fermiStage");
+      stage.innerHTML = `
+        <div class="fermi-levels" role="group" aria-label="Challenge difficulty">
+          ${FERMI_LEVELS.map((item, index) => `<button type="button" data-fermi-level="${index}" aria-pressed="${index === fermiLevel}" ${index > fermiUnlockedLevel ? "disabled" : ""}>${item.name}</button>`).join("")}
+        </div>
+        <h4 id="fermi-question">${challenge.question}</h4>
+        <p class="fermi-prompt">${level.prompt}</p>
+        <div class="fermi-answer">
+          <label for="fermiEstimate">Your estimate (${challenge.unit})
+            <input id="fermiEstimate" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Enter a number">
+          </label>
+          <label for="fermiReasoning">How did you estimate it?
+            <textarea id="fermiReasoning" rows="3" placeholder="Write the assumptions or steps you used"></textarea>
+          </label>
+        </div>
+        <div class="fermi-hints">
+          ${challenge.hints.map((hint, index) => `<details><summary>Hint ${index + 1}</summary><p>${hint}</p></details>`).join("")}
+          <details class="fermi-solution hidden" id="fermiSolution"><summary>Show one possible estimate</summary><p>${challenge.example}</p><p>For comparison, one broad reference range is ${challenge.range[0].toLocaleString()}–${challenge.range[1].toLocaleString()} ${challenge.unit}. It is a guide, not a single correct answer.</p></details>
+        </div>`;
+      stage.querySelectorAll("[data-fermi-level]").forEach(button => {
+        button.addEventListener("click", () => {
+          fermiLevel = Number(button.dataset.fermiLevel);
+          renderFermiStage();
+          document.getElementById("fermi-question").focus();
+        });
+      });
+      document.getElementById("fermi-question").tabIndex = -1;
+      document.getElementById("fermiFeedback").textContent = "";
+      document.getElementById("nextFermi").classList.add("hidden");
+    }
+    function checkFermiEstimate() {
+      const estimate = Number(document.getElementById("fermiEstimate").value);
+      const reasoning = document.getElementById("fermiReasoning").value.trim();
+      const feedback = document.getElementById("fermiFeedback");
+      if (!Number.isFinite(estimate) || estimate <= 0) {
+        feedback.textContent = "Enter a positive estimate to continue.";
+        document.getElementById("fermiEstimate").focus();
+        return;
+      }
+      if (reasoning.length < 10) {
+        feedback.textContent = "Add a short explanation of your assumptions before continuing.";
+        document.getElementById("fermiReasoning").focus();
+        return;
+      }
+
+      const challenge = FERMI_CHALLENGES[activeFermiInterest];
+      const withinRange = estimate >= challenge.range[0] && estimate <= challenge.range[1];
+      const nextButton = document.getElementById("nextFermi");
+      document.getElementById("fermiSolution").classList.remove("hidden");
+      if (!withinRange) {
+        nextButton.classList.add("hidden");
+        feedback.textContent = "Your estimate is outside this example's broad range, so the next level stays locked. Use a hint or the worked estimate, then revise and try again. Different real-world assumptions can change the range.";
+        return;
+      }
+      feedback.textContent = "Your estimate is within this example's broad range. Compare your assumptions with the worked estimate.";
+      if (fermiLevel < FERMI_LEVELS.length - 1) {
+        fermiUnlockedLevel = Math.max(fermiUnlockedLevel, fermiLevel + 1);
+        nextButton.textContent = `Continue to ${FERMI_LEVELS[fermiLevel + 1].name}`;
+        nextButton.classList.remove("hidden");
+      } else {
+        nextButton.classList.add("hidden");
+        feedback.textContent += " You have completed the challenge ladder.";
+      }
+    }
     function makeRecommendations() {
       const grade = Number(document.getElementById("classLevel").value);
       const interests = [...document.querySelectorAll('input[name="interest"]:checked')].map(el => el.value);
@@ -473,7 +659,7 @@
       document.getElementById("resultsContent").classList.remove("hidden");
 
       latestReport = [
-        "OLYMPIAD PATHWAYS — TFI CLASSROOM AHMEDABAD",
+        "NUTRINO XPLORE — OLYMPIAD PATHWAYS",
         `Class: ${grade}`,
         `Interests: ${interestText}`,
         "Scores entered: " + Object.entries(scores).filter(([,v]) => v !== null).map(([k,v]) => `${k}: ${v}/100`).join("; "),
@@ -490,11 +676,26 @@
       event.preventDefault();
       makeRecommendations();
     });
+    document.getElementById("interestGrid").addEventListener("change", updateFermiChallenge);
+    document.getElementById("fermiFocus").addEventListener("change", () => {
+      activeFermiInterest = document.getElementById("fermiFocus").value;
+      fermiLevel = 0;
+      fermiUnlockedLevel = 0;
+      renderFermiStage();
+    });
+    document.getElementById("checkFermi").addEventListener("click", checkFermiEstimate);
+    document.getElementById("nextFermi").addEventListener("click", () => {
+      if (fermiLevel >= fermiUnlockedLevel || fermiLevel >= FERMI_LEVELS.length - 1) return;
+      fermiLevel += 1;
+      renderFermiStage();
+      document.getElementById("fermi-question").focus();
+    });
     document.getElementById("resetForm").addEventListener("click", () => {
       setTimeout(() => {
         document.getElementById("resultsContent").classList.add("hidden");
         document.getElementById("emptyResults").classList.remove("hidden");
         latestReport = "";
+        updateFermiChallenge();
       }, 0);
     });
     document.getElementById("copySummary").addEventListener("click", async () => {
