@@ -37,17 +37,25 @@
     button, input, select { font: inherit; }
     button { cursor: pointer; }
     .hero {
+      position: relative;
+      overflow: hidden;
       color: white;
       background: radial-gradient(circle at 85% 15%, rgba(242,163,58,.25), transparent 28%), linear-gradient(120deg, #10253f 0%, #183b5c 75%, #21506c 100%);
       padding: 30px 24px 42px;
     }
+    .hero-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,300px); align-items: center; gap: 34px; }
     .hero-inner, .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .hero-copy { min-width: 0; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: .77rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ffd28e; }
     .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--saffron); display: inline-block; }
     h1 { margin: 12px 0 10px; max-width: 780px; font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1.04; letter-spacing: -.045em; }
     .hero p { margin: 0; max-width: 760px; color: #dce7f0; font-size: 1.04rem; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .hero-meta span { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); border-radius: 999px; padding: 6px 11px; font-size: .8rem; color: #f2f6fa; }
+    .hero-subjects { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 9px; padding: 17px; border: 1px solid rgba(255,255,255,.2); border-radius: 22px; background: linear-gradient(145deg, rgba(7,22,39,.32), rgba(29,82,112,.36)); box-shadow: inset 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(3,14,26,.16); }
+    .hero-subject { display: flex; min-width: 0; min-height: 72px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid rgba(255,255,255,.16); border-radius: 13px; background: rgba(255,255,255,.07); color: #f2f6fa; }
+    .hero-subject span { color: #ffd28e; font-size: 1.3rem; font-weight: 800; line-height: 1; }
+    .hero-subject strong { font-size: .64rem; letter-spacing: .01em; }
     .nav-wrap { background: white; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
     .nav { width: min(1120px, calc(100% - 40px)); margin: auto; display: flex; gap: 8px; padding: 10px 0; overflow-x: auto; }
     .nav button { white-space: nowrap; border: 0; background: transparent; color: #526579; font-weight: 750; padding: 10px 14px; border-radius: 999px; }
@@ -61,15 +69,67 @@
     .step-label { color: var(--teal); text-transform: uppercase; letter-spacing: .12em; font-weight: 850; font-size: .72rem; margin-bottom: 5px; }
     .card { background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
     .form-card { padding: clamp(18px, 3vw, 28px); }
+    .wizard-top { margin-bottom: 24px; }
+    .wizard-top-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .wizard-top-line .step-label { margin: 0; }
+    .wizard-status { color: var(--muted); font-size: .82rem; font-weight: 750; }
+    .wizard-progress { height: 8px; overflow: hidden; border-radius: 99px; background: #e8edf1; }
+    .wizard-progress-fill { display: block; width: 33.333%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--teal), #55aaa0, var(--saffron)); transition: width .45s ease; }
+    .wizard-steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .wizard-steps li { display: flex; align-items: center; gap: 7px; color: #788695; font-size: .76rem; font-weight: 750; transition: color .2s ease; }
+    .wizard-steps li > span:first-child { display: grid; flex: 0 0 27px; place-items: center; width: 27px; height: 27px; border: 1px solid #cbd6e0; border-radius: 50%; background: white; font-size: .68rem; }
+    .wizard-steps li[aria-current="step"] { color: var(--navy); }
+    .wizard-steps li[aria-current="step"] > span:first-child { border-color: var(--teal); background: var(--teal); color: white; box-shadow: 0 0 0 4px #1e817c20; }
+    .wizard-panel { min-height: 210px; }
+    .wizard-panel.active { animation: wizard-enter .32s ease-out both; }
+    .wizard-panel-title { margin: 0 0 5px; color: var(--navy); font-size: 1.18rem; scroll-margin-top: 100px; }
+    .wizard-panel-intro { margin: 0 0 18px; color: var(--muted); font-size: .9rem; }
+    .form-grid.wizard-class-grid { grid-template-columns: minmax(0, 520px); }
+    .required-note { color: var(--muted); font-size: .75rem; font-weight: 650; }
+    .validation-message { color: #b42318; font-weight: 750; margin-top: 10px; }
+    .wizard-actions { justify-content: space-between; }
+    .wizard-button-group { display: flex; flex-wrap: wrap; gap: 9px; }
+    @keyframes wizard-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
     .form-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 26px; }
     .field-label { display: block; color: var(--navy); font-size: .91rem; font-weight: 800; margin-bottom: 8px; }
+    .interest-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .interest-fieldset legend { padding: 0; }
     select, input[type="number"] { width: 100%; border: 1px solid #cbd6e0; border-radius: 10px; padding: 11px 12px; background: white; color: var(--ink); }
     select:focus, input:focus, button:focus-visible, a:focus-visible { outline: 3px solid rgba(30,129,124,.28); outline-offset: 2px; }
     .helper { color: var(--muted); font-size: .83rem; margin: 7px 0 0; }
     .interest-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
-    .interest-option { display: flex; gap: 9px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; background: #fbfcfd; font-size: .89rem; font-weight: 650; }
-    .interest-option:has(input:checked) { border-color: #4e9a94; background: #f0f8f7; }
-    .interest-option input { margin-top: 4px; accent-color: var(--teal); }
+    .interest-option { --subject: #315d7f; --subject-pale: #edf4fa; display: grid; grid-template-columns: 18px 38px minmax(0,1fr); gap: 9px; align-items: center; min-height: 70px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; background: #fbfcfd; font-size: .89rem; transition: border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .interest-option:hover { transform: translateY(-2px); border-color: #9aadb9; box-shadow: 0 5px 13px #10253f10; }
+    .interest-option:has(input:checked) { border-color: var(--subject); background: var(--subject-pale); box-shadow: 0 0 0 2px var(--subject-pale); }
+    .interest-option input { margin: 0; accent-color: var(--subject); }
+    .interest-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--subject-pale); color: var(--subject); font-size: 1.25rem; font-weight: 800; line-height: 1; }
+    .interest-copy strong,.interest-copy small { display: block; }
+    .interest-copy strong { color: var(--navy); font-size: .86rem; line-height: 1.25; }
+    .interest-copy small { margin-top: 3px; color: var(--muted); font-size: .74rem; font-weight: 550; line-height: 1.3; }
+    .interest-math { --subject: #7450a0; --subject-pale: #f2edf8; }
+    .interest-physics { --subject: #2874a0; --subject-pale: #eaf4f9; }
+    .interest-chemistry { --subject: #a45b2a; --subject-pale: #fbf0e7; }
+    .interest-biology { --subject: #337a56; --subject-pale: #edf6ef; }
+    .interest-astronomy { --subject: #6656a3; --subject-pale: #f0eef9; }
+    .interest-computing { --subject: #365d96; --subject-pale: #edf2f9; }
+    .interest-environment { --subject: #4f7839; --subject-pale: #f0f5e9; }
+    .interest-science { --subject: #a25d51; --subject-pale: #f8efec; }
+    .interest-math:has(input:checked) .interest-icon,.interest-math:hover .interest-icon,.interest-math:focus-within .interest-icon { animation: subject-math .65s ease-out 1; }
+    .interest-physics:has(input:checked) .interest-icon,.interest-physics:hover .interest-icon,.interest-physics:focus-within .interest-icon { animation: subject-physics .55s ease-out 1; }
+    .interest-chemistry:has(input:checked) .interest-icon,.interest-chemistry:hover .interest-icon,.interest-chemistry:focus-within .interest-icon { animation: subject-chemistry .6s ease-out 1; }
+    .interest-biology:has(input:checked) .interest-icon,.interest-biology:hover .interest-icon,.interest-biology:focus-within .interest-icon { animation: subject-biology .65s ease-in-out 1; }
+    .interest-astronomy:has(input:checked) .interest-icon,.interest-astronomy:hover .interest-icon,.interest-astronomy:focus-within .interest-icon { animation: subject-astronomy .7s ease-out 1; }
+    .interest-computing:has(input:checked) .interest-icon,.interest-computing:hover .interest-icon,.interest-computing:focus-within .interest-icon { animation: subject-computing .55s ease-in-out 1; }
+    .interest-environment:has(input:checked) .interest-icon,.interest-environment:hover .interest-icon,.interest-environment:focus-within .interest-icon { animation: subject-environment .65s ease-in-out 1; }
+    .interest-science:has(input:checked) .interest-icon,.interest-science:hover .interest-icon,.interest-science:focus-within .interest-icon { animation: subject-science .6s ease-out 1; }
+    @keyframes subject-math { 50% { transform: rotate(12deg) scale(1.14); } }
+    @keyframes subject-physics { 35% { transform: translateY(-4px) scale(1.08); } 70% { transform: translateY(1px); } }
+    @keyframes subject-chemistry { 40% { transform: translateY(-5px) scale(1.08); } 75% { transform: translateY(1px); } }
+    @keyframes subject-biology { 25%,75% { transform: rotate(-9deg); } 50% { transform: rotate(9deg) scale(1.08); } }
+    @keyframes subject-astronomy { 60% { transform: rotate(150deg) scale(1.12); } }
+    @keyframes subject-computing { 25%,75% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+    @keyframes subject-environment { 30%,70% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+    @keyframes subject-science { 45% { transform: rotate(35deg) scale(1.16); } }
     .score-area { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 21px; }
     .fermi-card { margin-top: 22px; padding: clamp(17px, 3vw, 24px); background: #f5f9fb; border: 1px solid #cbd9e4; border-radius: var(--radius); }
     .fermi-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.15rem; }
@@ -145,7 +205,14 @@
     .hidden { display: none !important; }
     @media (max-width: 760px) {
       .form-grid, .recommendations, .library-grid, .repository-grid { grid-template-columns: 1fr; }
+      .hero-inner { grid-template-columns: 1fr; gap: 22px; }
+      .hero-subjects { grid-template-columns: repeat(4, minmax(0,1fr)); }
+      .hero-subject { min-height: 62px; }
       .score-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .wizard-steps li { gap: 4px; font-size: .68rem; }
+      .wizard-steps li > span:first-child { flex-basis: 24px; width: 24px; height: 24px; }
+      .wizard-actions,.wizard-button-group { width: 100%; }
+      .wizard-button-group:last-child { justify-content: flex-end; }
       .section-heading, .results-top { align-items: flex-start; flex-direction: column; }
       .hero { padding-top: 24px; }
     }
@@ -155,6 +222,10 @@
       .fermi-answer { grid-template-columns: 1fr; }
       .program-top { flex-direction: column; }
       .fit { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,*::before,*::after { animation: none !important; transition: none !important; }
     }
     @media print {
       .hero, .nav-wrap, .form-card, .result-actions, .footer, #library, #repository { display: none !important; }
@@ -169,14 +240,26 @@
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">Nutrino Xplore · Ahmedabad</div>
-      <h1>Find an Olympiad path that starts with what you love.</h1>
-      <p>A practical guide for students and teachers. Match interests and classroom strengths to Indian Olympiad pathways, understand where they can lead, and find free official preparation resources.</p>
-      <div class="hero-meta">
-        <span>Classes 4–12</span>
-        <span>Interest-led recommendations</span>
-        <span>Official pathway links</span>
-        <span>Reviewed 9 Dec 2026</span>
+      <div class="hero-copy">
+        <div class="eyebrow">Nutrino Xplore · Ahmedabad</div>
+        <h1>Find an Olympiad path that starts with what you love.</h1>
+        <p>A practical guide for students and teachers. Match interests and classroom strengths to Indian Olympiad pathways, understand where they can lead, and find free official preparation resources.</p>
+        <div class="hero-meta">
+          <span>Classes 4–12</span>
+          <span>Interest-led recommendations</span>
+          <span>Official pathway links</span>
+          <span>Reviewed 9 Dec 2026</span>
+        </div>
+      </div>
+      <div class="hero-subjects" aria-hidden="true">
+        <div class="hero-subject"><span>π</span><strong>Math</strong></div>
+        <div class="hero-subject"><span>⚛</span><strong>Physics</strong></div>
+        <div class="hero-subject"><span>⚗</span><strong>Chemistry</strong></div>
+        <div class="hero-subject"><span>⌬</span><strong>Biology</strong></div>
+        <div class="hero-subject"><span>✦</span><strong>Astronomy</strong></div>
+        <div class="hero-subject"><span>{ }</span><strong>Computing</strong></div>
+        <div class="hero-subject"><span>♧</span><strong>Environment</strong></div>
+        <div class="hero-subject"><span>∑</span><strong>Science</strong></div>
       </div>
     </div>
   </header>
@@ -200,67 +283,102 @@
       </div>
 
       <form id="assessmentForm" class="card form-card">
-        <div class="form-grid">
-          <div>
-            <label for="classLevel" class="field-label">Which class are you in?</label>
+        <div class="wizard-top">
+          <div class="wizard-top-line">
+            <p class="step-label">Your mission progress</p>
+            <p class="wizard-status" id="wizardStatus" role="status" aria-live="polite">Step 1 of 3 · Starting point</p>
+          </div>
+          <div class="wizard-progress" id="wizardProgress" role="progressbar" aria-label="Pathway finder progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Step 1 of 3: Starting point">
+            <span class="wizard-progress-fill" id="wizardProgressFill"></span>
+          </div>
+          <ol class="wizard-steps" aria-label="Pathway finder steps">
+            <li data-wizard-indicator="1" aria-current="step"><span>01</span><span>Starting point</span></li>
+            <li data-wizard-indicator="2"><span>02</span><span>Interests</span></li>
+            <li data-wizard-indicator="3"><span>03</span><span>Scores</span></li>
+          </ol>
+        </div>
+
+        <section class="wizard-panel active" data-wizard-panel="1" aria-labelledby="wizard-title-1">
+          <h3 class="wizard-panel-title" id="wizard-title-1" tabindex="-1">First, choose your starting point</h3>
+          <p class="wizard-panel-intro">We’ll use your class as a guide to relevant pathways. It doesn’t limit what you can explore.</p>
+          <div class="form-grid wizard-class-grid">
+            <div>
+            <label for="classLevel" class="field-label">Which class are you in? <span class="required-note">Required</span></label>
             <select id="classLevel" name="classLevel" required>
+              <option value="" selected disabled>Choose your class</option>
               <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option>
-              <option value="8" selected>Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+              <option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
             </select>
             <p class="helper">Class range is only an initial guide. Official programmes may also set date-of-birth, citizenship, school-enrolment or other rules.</p>
-          </div>
-          <div>
-            <span class="field-label">Pick the areas you enjoy (choose as many as you like)</span>
-            <div class="interest-grid" id="interestGrid">
-              <label class="interest-option"><input type="checkbox" name="interest" value="math"> <span>Math puzzles, patterns and proofs</span></label>
-              <label class="interest-option"><input type="checkbox" name="interest" value="physics"> <span>Physics, machines and how things move</span></label>
-              <label class="interest-option"><input type="checkbox" name="interest" value="chemistry"> <span>Chemistry, materials and reactions</span></label>
-              <label class="interest-option"><input type="checkbox" name="interest" value="biology"> <span>Biology, people, plants and animals</span></label>
-              <label class="interest-option"><input type="checkbox" name="interest" value="astronomy"> <span>Space, stars and the universe</span></label>
-              <label class="interest-option"><input type="checkbox" name="interest" value="computing"> <span>Coding, algorithms and problem-solving</span></label>
-              <label class="interest-option"><input type="checkbox" name="interest" value="environment"> <span>Climate, nature and sustainability</span></label>
-              <label class="interest-option"><input type="checkbox" name="interest" value="science"> <span>Experiments and mixed-science questions</span></label>
             </div>
           </div>
-        </div>
-
-        <section class="fermi-card hidden" id="fermiChallenge" aria-labelledby="fermi-title">
-          <h3 id="fermi-title">Try a Fermi challenge</h3>
-          <p>Use your curiosity to make a thoughtful estimate. Choose a focus, show your assumptions, and work from beginner to advanced. Hints are available at every level; a reasoned estimate within the broad example range unlocks the next level.</p>
-          <div class="fermi-focus">
-            <label for="fermiFocus" class="field-label">Choose an interest for your challenge</label>
-            <select id="fermiFocus"></select>
-          </div>
-          <div id="fermiStage"></div>
-          <div class="actions">
-            <button class="primary" type="button" id="checkFermi">Check my estimate</button>
-            <button class="secondary fermi-next hidden" type="button" id="nextFermi">Continue to the next level</button>
-          </div>
-          <p class="fermi-feedback" id="fermiFeedback" role="status" aria-live="polite"></p>
-          <p class="helper">This is a practice activity, not a test of intelligence. Different assumptions can lead to different reasonable estimates. Your answers stay in this browser.</p>
         </section>
 
-        <div class="score-area">
-          <div class="score-head">
-            <h3>Recent subject scores (optional)</h3>
-            <span class="helper">Enter a percentage from 0–100</span>
-          </div>
-          <div class="score-grid">
-            <div class="score-field"><label for="score-math">Mathematics</label><input id="score-math" type="number" min="0" max="100" placeholder="e.g. 72"></div>
-            <div class="score-field"><label for="score-physics">Physics</label><input id="score-physics" type="number" min="0" max="100" placeholder="e.g. 68"></div>
-            <div class="score-field"><label for="score-chemistry">Chemistry</label><input id="score-chemistry" type="number" min="0" max="100" placeholder="e.g. 75"></div>
-            <div class="score-field"><label for="score-biology">Biology</label><input id="score-biology" type="number" min="0" max="100" placeholder="e.g. 81"></div>
-            <div class="score-field"><label for="score-computing">Computing / ICT</label><input id="score-computing" type="number" min="0" max="100" placeholder="e.g. 85"></div>
-            <div class="score-field"><label for="score-environment">Environment / General Science</label><input id="score-environment" type="number" min="0" max="100" placeholder="e.g. 78"></div>
-          </div>
-          <p class="helper">A missing score is treated as “not yet known”, not as zero. Use a recent school assessment or a teacher’s estimate.</p>
-        </div>
+        <section class="wizard-panel hidden" data-wizard-panel="2" aria-labelledby="wizard-title-2" aria-hidden="true">
+          <h3 class="wizard-panel-title" id="wizard-title-2" tabindex="-1">What sparks your curiosity?</h3>
+          <fieldset class="interest-fieldset">
+            <legend class="field-label">Pick the subjects that interest you (choose as many as you like; at least one required)</legend>
+            <div class="interest-grid" id="interestGrid">
+              <label class="interest-option interest-math"><input type="checkbox" name="interest" value="math"><span class="interest-icon" aria-hidden="true">π</span><span class="interest-copy"><strong>Math puzzles</strong><small>Patterns and proofs</small></span></label>
+              <label class="interest-option interest-physics"><input type="checkbox" name="interest" value="physics"><span class="interest-icon" aria-hidden="true">⚛</span><span class="interest-copy"><strong>Physics</strong><small>Machines and motion</small></span></label>
+              <label class="interest-option interest-chemistry"><input type="checkbox" name="interest" value="chemistry"><span class="interest-icon" aria-hidden="true">⚗</span><span class="interest-copy"><strong>Chemistry</strong><small>Materials and reactions</small></span></label>
+              <label class="interest-option interest-biology"><input type="checkbox" name="interest" value="biology"><span class="interest-icon" aria-hidden="true">✿</span><span class="interest-copy"><strong>Biology</strong><small>People, plants and animals</small></span></label>
+              <label class="interest-option interest-astronomy"><input type="checkbox" name="interest" value="astronomy"><span class="interest-icon" aria-hidden="true">✦</span><span class="interest-copy"><strong>Astronomy</strong><small>Space, stars and the universe</small></span></label>
+              <label class="interest-option interest-computing"><input type="checkbox" name="interest" value="computing"><span class="interest-icon" aria-hidden="true">{ }</span><span class="interest-copy"><strong>Computing</strong><small>Coding and algorithms</small></span></label>
+              <label class="interest-option interest-environment"><input type="checkbox" name="interest" value="environment"><span class="interest-icon" aria-hidden="true">♧</span><span class="interest-copy"><strong>Environment</strong><small>Climate and nature</small></span></label>
+              <label class="interest-option interest-science"><input type="checkbox" name="interest" value="science"><span class="interest-icon" aria-hidden="true">✳</span><span class="interest-copy"><strong>Integrated science</strong><small>Experiments and big questions</small></span></label>
+            </div>
+            <p class="helper validation-message hidden" id="interestValidation" role="alert">Choose at least one subject before continuing.</p>
+          </fieldset>
 
-        <div class="actions">
-          <button class="primary" type="submit">Show my Olympiad pathways <span aria-hidden="true">→</span></button>
-          <button class="secondary" type="reset" id="resetForm">Clear answers</button>
+          <section class="fermi-card hidden" id="fermiChallenge" aria-labelledby="fermi-title">
+            <h3 id="fermi-title">Bonus mission · Try a Fermi challenge</h3>
+            <p>Use your curiosity to make a thoughtful estimate. Choose a focus, show your assumptions, and work from beginner to advanced. Hints are available at every level; a reasoned estimate within the broad example range unlocks the next level.</p>
+            <div class="fermi-focus">
+              <label for="fermiFocus" class="field-label">Choose an interest for your challenge</label>
+              <select id="fermiFocus"></select>
+            </div>
+            <div id="fermiStage"></div>
+            <div class="actions">
+              <button class="primary" type="button" id="checkFermi">Check my estimate</button>
+              <button class="secondary fermi-next hidden" type="button" id="nextFermi">Continue to the next level</button>
+            </div>
+            <p class="fermi-feedback" id="fermiFeedback" role="status" aria-live="polite"></p>
+            <p class="helper">This is a practice activity, not a test of intelligence. Different assumptions can lead to different reasonable estimates. Your answers stay in this browser.</p>
+          </section>
+        </section>
+
+        <section class="wizard-panel hidden" data-wizard-panel="3" aria-labelledby="wizard-title-3" aria-hidden="true">
+          <h3 class="wizard-panel-title" id="wizard-title-3" tabindex="-1">Optional score snapshot</h3>
+          <p class="wizard-panel-intro">Scores can add context to your suggestions. Skip anything you don’t know—interests are enough to continue.</p>
+          <div class="score-area">
+            <div class="score-head">
+              <h3>Your recent subject scores</h3>
+              <span class="helper">Enter a percentage from 0–100</span>
+            </div>
+            <div class="score-grid">
+              <div class="score-field"><label for="score-math">Mathematics</label><input id="score-math" type="number" min="0" max="100" placeholder="e.g. 72"></div>
+              <div class="score-field"><label for="score-physics">Physics</label><input id="score-physics" type="number" min="0" max="100" placeholder="e.g. 68"></div>
+              <div class="score-field"><label for="score-chemistry">Chemistry</label><input id="score-chemistry" type="number" min="0" max="100" placeholder="e.g. 75"></div>
+              <div class="score-field"><label for="score-biology">Biology</label><input id="score-biology" type="number" min="0" max="100" placeholder="e.g. 81"></div>
+              <div class="score-field"><label for="score-computing">Computing / ICT</label><input id="score-computing" type="number" min="0" max="100" placeholder="e.g. 85"></div>
+              <div class="score-field"><label for="score-environment">Environment / General Science</label><input id="score-environment" type="number" min="0" max="100" placeholder="e.g. 78"></div>
+            </div>
+            <p class="helper">A missing score is treated as “not yet known”, not as zero. Use a recent school assessment or a teacher’s estimate.</p>
+          </div>
+          <div class="note"><strong>Important:</strong> This is a guidance tool, not an official eligibility checker, prediction of selection, or ranking of student ability. A student with a lower mark can still explore an Olympiad pathway and grow with support.</div>
+        </section>
+
+        <div class="actions wizard-actions">
+          <div class="wizard-button-group">
+            <button class="secondary hidden" type="button" id="wizardBack">← Back</button>
+            <button class="secondary" type="reset" id="resetForm">Restart</button>
+          </div>
+          <div class="wizard-button-group">
+            <button class="primary" type="button" id="wizardNext">Continue to interests <span aria-hidden="true">→</span></button>
+            <button class="primary hidden" type="submit" id="wizardSubmit">Show my Olympiad pathways <span aria-hidden="true">→</span></button>
+          </div>
         </div>
-        <div class="note"><strong>Important:</strong> This is a guidance tool, not an official eligibility checker, prediction of selection, or ranking of student ability. A student with a lower mark can still explore an Olympiad pathway and grow with support.</div>
       </form>
 
       <section id="results" aria-live="polite" aria-atomic="false">
@@ -495,9 +613,41 @@
     ];
     const scoreIds = { math: "score-math", physics: "score-physics", chemistry: "score-chemistry", biology: "score-biology", computing: "score-computing", environment: "score-environment" };
     let latestReport = "";
+    let currentWizardStep = 1;
     let activeFermiInterest = "";
     let fermiLevel = 0;
     let fermiUnlockedLevel = 0;
+
+    function setWizardStep(step, focusHeading = true) {
+      currentWizardStep = Math.max(1, Math.min(3, step));
+      const stepNames = ["Starting point", "Interests", "Scores"];
+      document.querySelectorAll("[data-wizard-panel]").forEach(panel => {
+        const active = Number(panel.dataset.wizardPanel) === currentWizardStep;
+        panel.classList.toggle("hidden", !active);
+        panel.classList.toggle("active", active);
+        panel.setAttribute("aria-hidden", String(!active));
+      });
+      document.querySelectorAll("[data-wizard-indicator]").forEach(indicator => {
+        if (Number(indicator.dataset.wizardIndicator) === currentWizardStep) {
+          indicator.setAttribute("aria-current", "step");
+        } else {
+          indicator.removeAttribute("aria-current");
+        }
+      });
+      const progress = document.getElementById("wizardProgress");
+      progress.setAttribute("aria-valuenow", String(currentWizardStep));
+      progress.setAttribute("aria-valuetext", `Step ${currentWizardStep} of 3: ${stepNames[currentWizardStep - 1]}`);
+      document.getElementById("wizardProgressFill").style.width = `${currentWizardStep / 3 * 100}%`;
+      document.getElementById("wizardStatus").textContent = `Step ${currentWizardStep} of 3 · ${stepNames[currentWizardStep - 1]}`;
+      document.getElementById("wizardBack").classList.toggle("hidden", currentWizardStep === 1);
+      document.getElementById("wizardNext").classList.toggle("hidden", currentWizardStep === 3);
+      document.getElementById("wizardSubmit").classList.toggle("hidden", currentWizardStep !== 3);
+      if (currentWizardStep < 3) {
+        const nextStepName = stepNames[currentWizardStep];
+        document.getElementById("wizardNext").innerHTML = `Continue to ${nextStepName.toLowerCase()} <span aria-hidden="true">→</span>`;
+      }
+      if (focusHeading) document.getElementById(`wizard-title-${currentWizardStep}`).focus();
+    }
 
     function linkList(items) {
       return items.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join("");
@@ -672,11 +822,33 @@
       document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    function validateWizardStep(step) {
+      if (step === 1) return document.getElementById("classLevel").reportValidity();
+      if (step === 2) {
+        const hasInterest = Boolean(document.querySelector('input[name="interest"]:checked'));
+        document.getElementById("interestValidation").classList.toggle("hidden", hasInterest);
+        if (!hasInterest) document.querySelector('input[name="interest"]').focus();
+        return hasInterest;
+      }
+      return true;
+    }
+
     document.getElementById("assessmentForm").addEventListener("submit", event => {
       event.preventDefault();
+      if (currentWizardStep < 3) {
+        if (validateWizardStep(currentWizardStep)) setWizardStep(currentWizardStep + 1);
+        return;
+      }
       makeRecommendations();
     });
-    document.getElementById("interestGrid").addEventListener("change", updateFermiChallenge);
+    document.getElementById("wizardNext").addEventListener("click", () => {
+      if (validateWizardStep(currentWizardStep)) setWizardStep(currentWizardStep + 1);
+    });
+    document.getElementById("wizardBack").addEventListener("click", () => setWizardStep(currentWizardStep - 1));
+    document.getElementById("interestGrid").addEventListener("change", () => {
+      if (document.querySelector('input[name="interest"]:checked')) document.getElementById("interestValidation").classList.add("hidden");
+      updateFermiChallenge();
+    });
     document.getElementById("fermiFocus").addEventListener("change", () => {
       activeFermiInterest = document.getElementById("fermiFocus").value;
       fermiLevel = 0;
@@ -695,6 +867,7 @@
         document.getElementById("resultsContent").classList.add("hidden");
         document.getElementById("emptyResults").classList.remove("hidden");
         latestReport = "";
+        setWizardStep(1, false);
         updateFermiChallenge();
       }, 0);
     });
@@ -734,6 +907,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
+    setWizardStep(1, false);
     renderLibrary();
     renderResources();
   </script>
