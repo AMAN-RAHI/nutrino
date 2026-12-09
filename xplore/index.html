@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10253f">
+  <meta name="description" content="A student-friendly guide to Indian Olympiad pathways, interests, strengths and preparation resources for TFI classrooms in Ahmedabad.">
+  <title>Olympiad Pathways | TFI Classroom Ahmedabad</title>
+  <style>
+    :root {
+      --navy: #10253f;
+      --navy-2: #193b5b;
+      --ink: #1d2b3a;
+      --muted: #667688;
+      --line: #dce4eb;
+      --paper: #f5f7f9;
+      --white: #ffffff;
+      --saffron: #f2a33a;
+      --teal: #1e817c;
+      --blue-pale: #edf4fa;
+      --green-pale: #edf7f3;
+      --amber-pale: #fff6e9;
+      --shadow: 0 14px 34px rgba(16, 37, 63, .08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: #145b91; text-underline-offset: 3px; }
+    a:hover { color: #0d3e67; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .hero {
+      color: white;
+      background: radial-gradient(circle at 85% 15%, rgba(242,163,58,.25), transparent 28%), linear-gradient(120deg, #10253f 0%, #183b5c 75%, #21506c 100%);
+      padding: 30px 24px 42px;
+    }
+    .hero-inner, .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: .77rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ffd28e; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--saffron); display: inline-block; }
+    h1 { margin: 12px 0 10px; max-width: 780px; font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1.04; letter-spacing: -.045em; }
+    .hero p { margin: 0; max-width: 760px; color: #dce7f0; font-size: 1.04rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .hero-meta span { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); border-radius: 999px; padding: 6px 11px; font-size: .8rem; color: #f2f6fa; }
+    .nav-wrap { background: white; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+    .nav { width: min(1120px, calc(100% - 40px)); margin: auto; display: flex; gap: 8px; padding: 10px 0; overflow-x: auto; }
+    .nav button { white-space: nowrap; border: 0; background: transparent; color: #526579; font-weight: 750; padding: 10px 14px; border-radius: 999px; }
+    .nav button[aria-current="page"] { background: var(--navy); color: white; }
+    main { padding: 30px 0 70px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 0 0 18px; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.03em; color: var(--navy); }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); max-width: 670px; }
+    .step-label { color: var(--teal); text-transform: uppercase; letter-spacing: .12em; font-weight: 850; font-size: .72rem; margin-bottom: 5px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .form-card { padding: clamp(18px, 3vw, 28px); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 26px; }
+    .field-label { display: block; color: var(--navy); font-size: .91rem; font-weight: 800; margin-bottom: 8px; }
+    select, input[type="number"] { width: 100%; border: 1px solid #cbd6e0; border-radius: 10px; padding: 11px 12px; background: white; color: var(--ink); }
+    select:focus, input:focus, button:focus-visible, a:focus-visible { outline: 3px solid rgba(30,129,124,.28); outline-offset: 2px; }
+    .helper { color: var(--muted); font-size: .83rem; margin: 7px 0 0; }
+    .interest-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+    .interest-option { display: flex; gap: 9px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; background: #fbfcfd; font-size: .89rem; font-weight: 650; }
+    .interest-option:has(input:checked) { border-color: #4e9a94; background: #f0f8f7; }
+    .interest-option input { margin-top: 4px; accent-color: var(--teal); }
+    .score-area { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 21px; }
+    .score-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 12px; }
+    .score-head h3 { margin: 0; color: var(--navy); font-size: 1.05rem; }
+    .score-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .score-field { background: #f8fafb; border: 1px solid var(--line); padding: 12px; border-radius: 12px; }
+    .score-field label { display: block; font-size: .85rem; font-weight: 750; margin-bottom: 6px; }
+    .score-field input { padding: 8px 10px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+    .primary { border: 0; color: white; background: var(--teal); border-radius: 999px; padding: 12px 19px; font-weight: 850; box-shadow: 0 7px 16px rgba(30,129,124,.18); }
+    .primary:hover { background: #176d68; }
+    .secondary { border: 1px solid #bdcbd7; background: white; color: var(--navy); border-radius: 999px; padding: 10px 15px; font-weight: 750; }
+    .secondary:hover { background: #f2f6f9; }
+    .note { border-left: 4px solid var(--saffron); background: var(--amber-pale); padding: 12px 15px; border-radius: 0 10px 10px 0; color: #59431f; font-size: .88rem; margin-top: 17px; }
+    #results { margin-top: 30px; scroll-margin-top: 80px; }
+    .results-top { display: flex; justify-content: space-between; gap: 18px; align-items: end; margin-bottom: 15px; }
+    .results-top h2 { margin: 0; color: var(--navy); font-size: 1.55rem; }
+    .results-top p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .recommendations { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .program-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .program-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .program-title { margin: 0; color: var(--navy); font-size: 1.15rem; line-height: 1.2; }
+    .program-kicker { color: var(--teal); font-size: .74rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 5px; }
+    .fit { min-width: 76px; text-align: right; }
+    .fit strong { display: block; color: var(--navy); font-size: 1.25rem; line-height: 1; }
+    .fit span { color: var(--muted); font-size: .7rem; }
+    .status { display: inline-flex; align-items: center; width: fit-content; border-radius: 999px; padding: 5px 9px; background: var(--blue-pale); color: #315d7f; font-size: .75rem; font-weight: 800; }
+    .status.future { background: var(--amber-pale); color: #7b571e; }
+    .status.independent { background: var(--green-pale); color: #276b52; }
+    .program-card p { margin: 0; color: #536477; font-size: .89rem; }
+    .pathway { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1px 0; }
+    .pathway span { border: 1px solid #d6e0e8; background: #f7f9fb; border-radius: 7px; padding: 5px 8px; color: #334c65; font-size: .76rem; font-weight: 750; }
+    .pathway b { color: #91a0ad; font-size: .8rem; }
+    .detail-block { border-top: 1px solid #edf0f3; padding-top: 10px; }
+    .detail-block h4 { margin: 0 0 4px; color: var(--navy); font-size: .82rem; }
+    .detail-block p { font-size: .84rem; }
+    .resource-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: .82rem; font-weight: 750; }
+    .empty-state { background: white; border: 1px dashed #b7c7d4; border-radius: var(--radius); padding: 24px; color: var(--muted); }
+    .library-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .library-card { padding: 20px; }
+    .library-card h3 { margin: 5px 0 8px; color: var(--navy); font-size: 1.15rem; }
+    .library-card p { margin: 7px 0; color: #55677a; font-size: .9rem; }
+    .library-card .pathway { margin: 12px 0; }
+    .library-card .detail-block { margin-top: 10px; }
+    .repository-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .resource-card { padding: 18px; }
+    .resource-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.05rem; }
+    .resource-card p { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
+    .resource-card a { display: inline-block; margin: 3px 12px 3px 0; font-weight: 750; font-size: .84rem; }
+    .teacher-panel { margin-top: 24px; padding: 21px; background: #eaf1f6; border: 1px solid #d5e1ea; border-radius: var(--radius); }
+    .teacher-panel h3 { margin: 0 0 7px; color: var(--navy); }
+    .teacher-panel p { margin: 6px 0; color: #4c6073; font-size: .9rem; }
+    .teacher-panel ul { margin: 9px 0 0; padding-left: 20px; color: #4c6073; font-size: .9rem; }
+    .footer { background: #10253f; color: #dce7f0; padding: 25px 20px; }
+    .footer-inner { width: min(1120px, calc(100% - 0px)); margin: auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: .82rem; }
+    .footer strong { color: white; }
+    .smallprint { color: #aebdca; max-width: 690px; }
+    .hidden { display: none !important; }
+    @media (max-width: 760px) {
+      .form-grid, .recommendations, .library-grid, .repository-grid { grid-template-columns: 1fr; }
+      .score-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .section-heading, .results-top { align-items: flex-start; flex-direction: column; }
+      .hero { padding-top: 24px; }
+    }
+    @media (max-width: 460px) {
+      .hero-inner, .shell, .nav { width: min(100% - 28px, 1120px); }
+      .interest-grid, .score-grid { grid-template-columns: 1fr; }
+      .program-top { flex-direction: column; }
+      .fit { text-align: left; }
+    }
+    @media print {
+      .hero, .nav-wrap, .form-card, .result-actions, .footer, .teacher-panel, #library, #repository { display: none !important; }
+      body { background: white; }
+      main { padding: 0; }
+      #finder { display: block !important; }
+      #results { display: block !important; margin: 0; }
+      .program-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">TFI Classroom · Ahmedabad</div>
+      <h1>Find an Olympiad path that starts with what you love.</h1>
+      <p>A practical guide for students and teachers. Match interests and classroom strengths to Indian Olympiad pathways, understand where they can lead, and find free official preparation resources.</p>
+      <div class="hero-meta">
+        <span>Classes 4–12</span>
+        <span>Interest-led recommendations</span>
+        <span>Official pathway links</span>
+        <span>Reviewed 9 Dec 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Main sections">
+      <button type="button" data-panel-trigger="finder" aria-current="page">Find my pathway</button>
+      <button type="button" data-panel-trigger="library">Olympiad library</button>
+      <button type="button" data-panel-trigger="repository">Resource repository</button>
+    </nav>
+  </div>
+
+  <main class="shell">
+    <section id="finder" class="panel active" aria-labelledby="finder-title">
+      <div class="section-heading">
+        <div>
+          <div class="step-label">01 · Student snapshot</div>
+          <h2 id="finder-title">What are you curious about?</h2>
+          <p>Choose what you enjoy first. Your marks help us suggest a starting point, but they do not decide what you are capable of.</p>
+        </div>
+      </div>
+
+      <form id="assessmentForm" class="card form-card">
+        <div class="form-grid">
+          <div>
+            <label for="classLevel" class="field-label">Which class are you in?</label>
+            <select id="classLevel" name="classLevel" required>
+              <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option>
+              <option value="8" selected>Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+            </select>
+            <p class="helper">Class range is only an initial guide. Official programmes may also set date-of-birth, citizenship, school-enrolment or other rules.</p>
+          </div>
+          <div>
+            <span class="field-label">Pick the areas you enjoy (choose as many as you like)</span>
+            <div class="interest-grid" id="interestGrid">
+              <label class="interest-option"><input type="checkbox" name="interest" value="math"> <span>Math puzzles, patterns and proofs</span></label>
+              <label class="interest-option"><input type="checkbox" name="interest" value="physics"> <span>Physics, machines and how things move</span></label>
+              <label class="interest-option"><input type="checkbox" name="interest" value="chemistry"> <span>Chemistry, materials and reactions</span></label>
+              <label class="interest-option"><input type="checkbox" name="interest" value="biology"> <span>Biology, people, plants and animals</span></label>
+              <label class="interest-option"><input type="checkbox" name="interest" value="astronomy"> <span>Space, stars and the universe</span></label>
+              <label class="interest-option"><input type="checkbox" name="interest" value="computing"> <span>Coding, algorithms and problem-solving</span></label>
+              <label class="interest-option"><input type="checkbox" name="interest" value="environment"> <span>Climate, nature and sustainability</span></label>
+              <label class="interest-option"><input type="checkbox" name="interest" value="science"> <span>Experiments and mixed-science questions</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="score-area">
+          <div class="score-head">
+            <h3>Recent subject scores (optional)</h3>
+            <span class="helper">Enter a percentage from 0–100</span>
+          </div>
+          <div class="score-grid">
+            <div class="score-field"><label for="score-math">Mathematics</label><input id="score-math" type="number" min="0" max="100" placeholder="e.g. 72"></div>
+            <div class="score-field"><label for="score-physics">Physics</label><input id="score-physics" type="number" min="0" max="100" placeholder="e.g. 68"></div>
+            <div class="score-field"><label for="score-chemistry">Chemistry</label><input id="score-chemistry" type="number" min="0" max="100" placeholder="e.g. 75"></div>
+            <div class="score-field"><label for="score-biology">Biology</label><input id="score-biology" type="number" min="0" max="100" placeholder="e.g. 81"></div>
+            <div class="score-field"><label for="score-computing">Computing / ICT</label><input id="score-computing" type="number" min="0" max="100" placeholder="e.g. 85"></div>
+            <div class="score-field"><label for="score-environment">Environment / General Science</label><input id="score-environment" type="number" min="0" max="100" placeholder="e.g. 78"></div>
+          </div>
+          <p class="helper">A missing score is treated as “not yet known”, not as zero. Use a recent school assessment or a teacher’s estimate.</p>
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="submit">Show my Olympiad pathways <span aria-hidden="true">→</span></button>
+          <button class="secondary" type="reset" id="resetForm">Clear answers</button>
+        </div>
+        <div class="note"><strong>Important:</strong> This is a guidance tool, not an official eligibility checker, prediction of selection, or ranking of student ability. A student with a lower mark can still explore an Olympiad pathway and grow with support.</div>
+      </form>
+
+      <section id="results" aria-live="polite" aria-atomic="false">
+        <div class="empty-state" id="emptyResults">Your recommendations will appear here after you complete the snapshot and select “Show my Olympiad pathways”.</div>
+        <div id="resultsContent" class="hidden">
+          <div class="results-top">
+            <div>
+              <h2>Suggested pathways</h2>
+              <p id="resultIntro">Ranked by interest alignment and subject-score signals.</p>
+            </div>
+            <div class="result-actions">
+              <button class="secondary" type="button" id="copySummary">Copy summary</button>
+              <button class="secondary" type="button" id="downloadSummary">Download summary</button>
+              <button class="secondary" type="button" onclick="window.print()">Print</button>
+            </div>
+          </div>
+          <div id="recommendations" class="recommendations"></div>
+          <p class="helper" style="margin-top:14px">“Fit indicator” is a simple conversation starter based on the choices entered. It is not a probability of qualifying or a measure of intelligence. Verify current dates and every eligibility condition with the organiser before registration.</p>
+        </div>
+      </section>
+    </section>
+
+    <section id="library" class="panel" aria-labelledby="library-title">
+      <div class="section-heading">
+        <div>
+          <div class="step-label">02 · Explore</div>
+          <h2 id="library-title">Olympiad library</h2>
+          <p>Learn what each programme tests, how the Indian selection pathway works, and what students can gain from taking part.</p>
+        </div>
+      </div>
+      <div id="libraryGrid" class="library-grid"></div>
+    </section>
+
+    <section id="repository" class="panel" aria-labelledby="repository-title">
+      <div class="section-heading">
+        <div>
+          <div class="step-label">03 · Prepare</div>
+          <h2 id="repository-title">Resource repository</h2>
+          <p>A curated set of organiser-run pages, syllabi, past papers, practice questions and programming materials. Start with official resources before buying books or joining coaching.</p>
+        </div>
+      </div>
+      <div class="repository-grid" id="resourceGrid"></div>
+      <div class="teacher-panel">
+        <h3>A simple TFI classroom preparation rhythm</h3>
+        <p>Keep preparation exploratory, low-cost and sustainable. A student does not need to prepare for every Olympiad at once.</p>
+        <ul>
+          <li><strong>Weeks 1–2:</strong> Try a few sample problems and discuss which ones make the student curious.</li>
+          <li><strong>Weeks 3–4:</strong> Choose one primary pathway; map the official syllabus to topics already taught in class.</li>
+          <li><strong>Weekly:</strong> Run one problem-solving circle. Ask students to explain their reasoning, not just give the answer.</li>
+          <li><strong>Monthly:</strong> Attempt a small set of past-paper questions, review errors and update the learning plan.</li>
+          <li><strong>Before registration:</strong> Confirm the latest official brochure, age/date-of-birth rules, school requirements, fees, dates and exam-centre arrangements.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>Olympiad Pathways · TFI Classroom Ahmedabad</strong><br>Student guidance prototype · Version 1.0</div>
+      <div class="smallprint">This page works locally in the browser and does not send or store student data. Organiser rules change by year; the content snapshot was checked on 9 December 2026. Always defer to the latest official notice.</div>
+    </div>
+  </footer>
+
+  <script>
+    // CONTENT REPOSITORY: edit this array when organisers publish a new cycle.
+    const PROGRAMMES = [
+      {
+        id: "math", category: "Mathematics", name: "Mathematical Olympiad", first: "IOQM", minClass: 8, maxClass: 12,
+        interests: ["math"], scoreKeys: ["math"],
+        organiser: "Mathematics Teachers’ Association (India) conducts IOQM; later stages are under the national programme coordinated by HBCSE / NBHM.",
+        path: ["IOQM", "RMO", "INMO", "IMOTC & team-selection tests", "Pre-Departure Camp", "IMO"],
+        purpose: "For students who enjoy non-routine mathematics, patterns, logical arguments and proving why a result is true. Topics commonly include number theory, geometry, algebra and combinatorics; calculus and statistics are not part of the usual Olympiad syllabus.",
+        gradeNote: "The 2026 cycle listed Classes 8–12, with a specific date-of-birth window and other rules. Passing Class 12 makes a student ineligible even during a gap year. Check the current IOQM eligibility notice.",
+        benefits: "Builds deep mathematical reasoning, proof-writing, persistence and creative problem-solving. HBCSE notes that Olympiads do not automatically provide career benefits; the learning and intellectual community are the central value.",
+        cycle: "The IOQM 2026 first stage and RMO 2026 have taken place. INMO is scheduled for 17 January 2027 for eligible qualifiers. The next first-stage cycle dates must be checked on the official portal.",
+        official: [ ["IOQM portal", "https://ioqm.mtai.org.in/"], ["HBCSE mathematics cycle", "https://olympiads.hbcse.tifr.res.in/mathematical-olympiad-2026-2027/"] ],
+        prep: [ ["Math Olympiad syllabus", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/syllabus/"], ["Past papers & sample questions", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/past-papers/"] ]
+      },
+      {
+        id: "physics", category: "Physics", name: "Physics Olympiad", first: "NSEP", minClass: 10, maxClass: 12,
+        interests: ["physics", "science"], scoreKeys: ["physics", "math"],
+        organiser: "IAPT conducts the first-stage National Standard Examination; HBCSE coordinates the later national stages and selection for the Indian team.",
+        path: ["NSEP", "INPhO", "OCSC", "Pre-Departure Camp", "IPhO"],
+        purpose: "For students curious about motion, forces, energy, electricity, light, matter and explaining physical systems mathematically. Later stages include demanding theoretical and experimental work.",
+        gradeNote: "For the 2026–27 cycle, the published class band was Classes 10–12, alongside date-of-birth, Indian-school/residency and passport-related criteria. Class alone does not establish eligibility.",
+        benefits: "Develops mathematical modelling, experimental design, data interpretation and scientific problem-solving. Selection can bring national-level camps and the opportunity to represent India; selection is highly competitive and not guaranteed.",
+        cycle: "The 2026 NSEP stage has concluded. INPhO is scheduled for 31 January 2027 for shortlisted students; check HBCSE/IAPT notices for the next entry cycle and all eligibility details.",
+        official: [ ["IAPT examinations", "https://iapt.org.in/"], ["HBCSE science cycle", "https://olympiads.hbcse.tifr.res.in/science-olympiad-2026-2027/"], ["Science eligibility", "https://olympiads.hbcse.tifr.res.in/eligibility-of-science-olympiad/"] ],
+        prep: [ ["HBCSE syllabus", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/syllabus/"], ["Past papers & solutions", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/past-papers/"] ]
+      },
+      {
+        id: "chemistry", category: "Chemistry", name: "Chemistry Olympiad", first: "NSEC", minClass: 10, maxClass: 12,
+        interests: ["chemistry", "science"], scoreKeys: ["chemistry", "math"],
+        organiser: "IAPT conducts the first-stage National Standard Examination; HBCSE coordinates the later national stages and selection for the Indian team.",
+        path: ["NSEC", "INChO", "OCSC", "Pre-Departure Camp", "IChO"],
+        purpose: "For students interested in atoms, molecules, reactions, matter, lab observations and using chemical ideas to explain everyday phenomena. Advanced stages combine conceptual depth with problem-solving and practical skills.",
+        gradeNote: "For the 2026–27 cycle, the published class band was Classes 10–12, subject to date-of-birth, Indian-school/residency and passport-related criteria. Confirm the current brochure.",
+        benefits: "Strengthens conceptual understanding, quantitative reasoning, laboratory thinking and careful interpretation of evidence. National camps and possible international representation are competitive milestones, not automatic outcomes.",
+        cycle: "The 2026 NSEC stage has concluded. INChO is scheduled for 30 January 2027 for shortlisted students. The next first-stage cycle should be checked on IAPT/HBCSE sites.",
+        official: [ ["IAPT examinations", "https://iapt.org.in/"], ["HBCSE science cycle", "https://olympiads.hbcse.tifr.res.in/science-olympiad-2026-2027/"], ["Science eligibility", "https://olympiads.hbcse.tifr.res.in/eligibility-of-science-olympiad/"] ],
+        prep: [ ["HBCSE syllabus", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/syllabus/"], ["Past papers & solutions", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/past-papers/"] ]
+      },
+      {
+        id: "biology", category: "Biology", name: "Biology Olympiad", first: "NSEB", minClass: 10, maxClass: 12,
+        interests: ["biology", "environment", "science"], scoreKeys: ["biology", "environment"],
+        organiser: "IAPT coordinates the first-stage NSE; HBCSE coordinates the later Indian National Olympiad and team-selection stages.",
+        path: ["NSEB", "INBO", "OCSC", "Pre-Departure Camp", "IBO"],
+        purpose: "For students curious about living systems: cells, organisms, genetics, evolution, ecology, physiology and biodiversity. The pathway expects strong conceptual understanding and careful interpretation of biological evidence.",
+        gradeNote: "For the 2026–27 cycle, the published class band was Classes 10–12, with additional date-of-birth, Indian-school/residency and passport-related requirements. Check the current official notice.",
+        benefits: "Builds scientific literacy, evidence-based reasoning, systems thinking and a deeper understanding of life and ecosystems. Students who progress can access national training camps and possible international representation.",
+        cycle: "The 2026 NSEB stage has concluded. INBO is scheduled for 31 January 2027 for shortlisted students. Look for the next NSE registration notice for new entrants.",
+        official: [ ["IAPT examinations", "https://iapt.org.in/"], ["HBCSE science cycle", "https://olympiads.hbcse.tifr.res.in/science-olympiad-2026-2027/"], ["Science eligibility", "https://olympiads.hbcse.tifr.res.in/eligibility-of-science-olympiad/"] ],
+        prep: [ ["HBCSE syllabus", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/syllabus/"], ["Past papers & solutions", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/past-papers/"] ]
+      },
+      {
+        id: "astronomy", category: "Astronomy", name: "Astronomy & Astrophysics Olympiad", first: "NSEA", minClass: 10, maxClass: 12,
+        interests: ["astronomy", "physics", "math", "science"], scoreKeys: ["physics", "math"],
+        organiser: "IAPT conducts NSEA; HBCSE coordinates the senior Astronomy national stages and selection for the Indian team.",
+        path: ["NSEA", "INAO", "OCSC", "Pre-Departure Camp", "IOAA"],
+        purpose: "For students fascinated by the night sky, planets, stars, galaxies and the physics of the universe. Preparation draws on physics, mathematics, observation and interpreting astronomical data.",
+        gradeNote: "For the 2026–27 cycle, the published class band was Classes 10–12, with additional date-of-birth, Indian-school/residency and passport-related requirements. Verify the current brochure.",
+        benefits: "Combines physics and mathematics in real-world scientific questions; develops modelling, data analysis and curiosity about the universe. The selection route can lead to national camps and, for a small selected team, IOAA representation.",
+        cycle: "The 2026 NSEA stage has concluded. INAO is scheduled for 30 January 2027 for shortlisted students. Check the next IAPT/HBCSE cycle before planning registration.",
+        official: [ ["IAPT examinations", "https://iapt.org.in/"], ["HBCSE science cycle", "https://olympiads.hbcse.tifr.res.in/science-olympiad-2026-2027/"], ["Science eligibility", "https://olympiads.hbcse.tifr.res.in/eligibility-of-science-olympiad/"] ],
+        prep: [ ["HBCSE syllabus", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/syllabus/"], ["Past papers & solutions", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/past-papers/"] ]
+      },
+      {
+        id: "junior", category: "Integrated Science", name: "Junior Science Olympiad", first: "NSEJS", minClass: 8, maxClass: 10,
+        interests: ["science", "physics", "chemistry", "biology", "environment"], scoreKeys: ["math", "physics", "chemistry", "biology"],
+        organiser: "The Junior Science pathway is conducted entirely by IAPT; it is not administered by HBCSE.",
+        path: ["NSEJS", "INJSO", "IAPT selection / training stages", "IJSO"],
+        purpose: "A broad science route for students who enjoy connecting physics, chemistry, biology and mathematics rather than choosing just one discipline. It suits curiosity, careful observation and applying concepts to unfamiliar problems.",
+        gradeNote: "For the 2026 NSEJS cycle, IAPT listed Classes 8–10 and a defined date-of-birth window. The exact birth dates and other rules change by cycle; check IAPT’s Junior Science page before treating a student as eligible.",
+        benefits: "Helps students connect ideas across science, practise multi-step reasoning and build confidence with unfamiliar questions. Further selection can lead to IAPT training and the International Junior Science Olympiad (IJSO) team pathway.",
+        cycle: "The 2026 first-stage cycle has passed. New students should use this year to build foundations and monitor IAPT’s Junior Science portal for the next NSEJS notice.",
+        official: [ ["IAPT Junior Science portal", "https://jso.indapt.org.in/"], ["IAPT main site", "https://iapt.org.in/"] ],
+        prep: [ ["HBCSE past papers (where listed)", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/past-papers/"], ["IAPT examinations", "https://iapt.org.in/"] ]
+      },
+      {
+        id: "computing", category: "Computing", name: "Indian Computing Olympiad", first: "ZIO / ZCO", minClass: 4, maxClass: 12,
+        interests: ["computing", "math"], scoreKeys: ["computing", "math"],
+        organiser: "Indian Association for Research in Computing Science (IARCS). The first round offers two routes: written algorithmic reasoning (ZIO) and a programming contest (ZCO).",
+        path: ["ZIO and/or ZCO", "INOI", "IOITC", "Indian team of 4", "IOI"],
+        purpose: "For students who enjoy breaking a problem into steps, spotting patterns, writing code and finding efficient solutions. ZIO focuses on algorithmic thinking; ZCO is a programming test. INOI uses C++.",
+        gradeNote: "For 2026–27, IARCS states that school students up to Class 12 are eligible, with no lower age limit; a student must still be in school and must not have completed Class 12. Recheck each year’s rules.",
+        benefits: "Builds computational thinking, algorithms, debugging and independent problem-solving. IARCS lists special admission, bonus-point or consideration routes at some institutions for students reaching specified stages or winning medals; conditions differ and must be checked with each institution. This is not a guaranteed admission benefit.",
+        cycle: "ZIO-2027 was held on 21 November 2026. ZCO-2027 is scheduled for 12 December; registration closed on 1 December. INOI-2027 is scheduled for 6 February 2027 for qualifiers. Ahmedabad is listed among ZCO exam-centre cities.",
+        official: [ ["IARCS current cycle", "https://www.iarcs.org.in/inoi/current.php"], ["IARCS overview & stages", "https://www.iarcs.org.in/inoi/index.php"] ],
+        prep: [ ["IARCS study material", "https://www.iarcs.org.in/inoi/online-study-material/index.php"], ["Past papers / archives", "https://www.iarcs.org.in/inoi/archives.php"], ["IARCS problem archive", "https://opc.iarcs.org.in/"] ]
+      },
+      {
+        id: "green", category: "Environment & Sustainability", name: "TERI GREEN Olympiad", first: "GREEN Olympiad", minClass: 4, maxClass: 12,
+        interests: ["environment", "biology", "science"], scoreKeys: ["environment", "biology"], independent: true,
+        organiser: "The Energy and Resources Institute (TERI). This is a school-based environmental knowledge and awareness examination.",
+        path: ["School registration", "GREEN Olympiad exam", "Participation / Merit / Distinction recognition"],
+        purpose: "For students interested in climate, water, waste, energy, air, biodiversity, conservation, sustainable development, green skills and environmental current affairs. It tests knowledge, application and analysis through multiple-choice questions.",
+        gradeNote: "TERI lists students in Grades 4–12 at schools affiliated to a recognised board or trust. Registration is school-based; a private coaching centre cannot register as the school. Check whether the partner school can register its students.",
+        benefits: "Builds environmental awareness and connects classroom learning to local and global sustainability issues. TERI lists participation, merit and distinction certificates, school-topper medals, volunteer opportunities and school/teacher recognition. It does not select an Indian team for an international Olympiad.",
+        cycle: "TERI reports that the 2026–27 examination has been conducted; results are expected in January 2027. The published school-registration deadline was 20 August 2026. Watch TERI for the next school-registration window.",
+        official: [ ["TERI GREEN Olympiad", "https://www.teriin.org/olympiad/"], ["TERI FAQs & eligibility", "https://teriin.org/olympiad/faq.php"], ["School registration portal", "https://terigreenolympiad.com/"] ],
+        prep: [ ["Sample questions / preparation", "https://www.teriin.org/olympiad/index.php"], ["TERI GREEN Olympiad FAQs", "https://teriin.org/olympiad/faq.php"] ]
+      }
+    ];
+
+    const RESOURCES = [
+      { title: "IAPT · Stage 1 science examinations", desc: "Official notices, eligibility, enrolment and exam information for NSEP, NSEC, NSEB, NSEA and NSEJS.", links: [["IAPT official website", "https://iapt.org.in/"], ["Junior Science portal", "https://jso.indapt.org.in/"]] },
+      { title: "HBCSE · Science and mathematics", desc: "National-stage announcements, current brochures, syllabi, eligibility information and past papers for the HBCSE-linked programmes.", links: [["HBCSE Olympiads", "https://olympiads.hbcse.tifr.res.in/"], ["Past papers & sample questions", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/past-papers/"], ["Syllabus", "https://olympiads.hbcse.tifr.res.in/how-to-prepare/syllabus/"]] },
+      { title: "MTA(I) · IOQM", desc: "The official IOQM registration and announcement portal. Check the current year’s eligibility and progression from IOQM to RMO.", links: [["IOQM portal", "https://ioqm.mtai.org.in/"], ["MTA(I) IOQM information", "https://www.mtai.org.in/ioqm-2026/"]] },
+      { title: "IARCS · Computing Olympiad", desc: "A particularly useful free repository: study notes, topic lists, previous contest papers and an online judge for code submissions.", links: [["Current ICO cycle", "https://www.iarcs.org.in/inoi/current.php"], ["Online study material", "https://www.iarcs.org.in/inoi/online-study-material/index.php"], ["Question-paper archives", "https://www.iarcs.org.in/inoi/archives.php"], ["Problem archive", "https://opc.iarcs.org.in/"]] },
+      { title: "TERI · GREEN Olympiad", desc: "Official eligibility, school registration, sample questions and topics such as climate, waste, water, biodiversity and sustainability.", links: [["GREEN Olympiad", "https://www.teriin.org/olympiad/"], ["FAQs", "https://teriin.org/olympiad/faq.php"], ["School registration", "https://terigreenolympiad.com/"]] }
+    ];
+
+    const scoreIds = { math: "score-math", physics: "score-physics", chemistry: "score-chemistry", biology: "score-biology", computing: "score-computing", environment: "score-environment" };
+    let latestReport = "";
+
+    function linkList(items) {
+      return items.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join("");
+    }
+    function pathwayMarkup(path) {
+      return `<div class="pathway" aria-label="Pathway">${path.map((step, i) => `${i ? '<b aria-hidden="true">→</b>' : ''}<span>${step}</span>`).join("")}</div>`;
+    }
+    function statusFor(programme, grade) {
+      if (grade < programme.minClass) return { label: `Build foundations · typical entry from Class ${programme.minClass}`, cls: "future" };
+      if (grade > programme.maxClass) return { label: "Outside the usual school-class band", cls: "future" };
+      if (programme.independent) return { label: "Independent environmental programme", cls: "independent" };
+      return { label: `Indicative class band: ${programme.minClass}–${programme.maxClass}`, cls: "" };
+    }
+    function scoreFor(programme, chosenInterests, scores) {
+      const interestHit = programme.interests.some(item => chosenInterests.includes(item));
+      const interestSignal = chosenInterests.length ? (interestHit ? 100 : 28) : 52;
+      const entered = programme.scoreKeys.map(key => scores[key]).filter(value => value !== null);
+      const academicSignal = entered.length ? entered.reduce((sum, value) => sum + value, 0) / entered.length : 60;
+      return { fit: Math.round(interestSignal * .65 + academicSignal * .35), interestHit, academicSignal: Math.round(academicSignal) };
+    }
+    function programmeCard(programme, result = null) {
+      const grade = Number(document.getElementById("classLevel").value);
+      const status = statusFor(programme, grade);
+      const fit = result ? `<div class="fit"><strong>${result.fit}</strong><span>fit indicator</span></div>` : "";
+      return `<article class="card program-card">
+        <div class="program-top"><div><div class="program-kicker">${programme.category} · First stage: ${programme.first}</div><h3 class="program-title">${programme.name}</h3></div>${fit}</div>
+        <span class="status ${status.cls}">${status.label}</span>
+        <p>${programme.purpose}</p>
+        ${pathwayMarkup(programme.path)}
+        <div class="detail-block"><h4>Who can explore it?</h4><p>${programme.gradeNote}</p></div>
+        <div class="detail-block"><h4>What can students gain?</h4><p>${programme.benefits}</p></div>
+        <div class="detail-block"><h4>Cycle note · checked 9 Dec 2026</h4><p>${programme.cycle}</p></div>
+        <div class="detail-block"><h4>Official pages</h4><div class="resource-links">${linkList(programme.official)}</div></div>
+        <div class="detail-block"><h4>Preparation repository</h4><div class="resource-links">${linkList(programme.prep)}</div></div>
+      </article>`;
+    }
+    function readScores() {
+      const scores = {};
+      Object.entries(scoreIds).forEach(([key, id]) => {
+        const raw = document.getElementById(id).value.trim();
+        scores[key] = raw === "" ? null : Math.max(0, Math.min(100, Number(raw)));
+      });
+      return scores;
+    }
+    function makeRecommendations() {
+      const grade = Number(document.getElementById("classLevel").value);
+      const interests = [...document.querySelectorAll('input[name="interest"]:checked')].map(el => el.value);
+      const scores = readScores();
+      const scored = PROGRAMMES.map(programme => {
+        const result = scoreFor(programme, interests, scores);
+        const inBand = grade >= programme.minClass && grade <= programme.maxClass;
+        const future = grade < programme.minClass;
+        const anyScoreSignal = programme.scoreKeys.some(key => scores[key] !== null);
+        const include = inBand || (future && result.interestHit) || (interests.length === 0 && anyScoreSignal && result.fit >= 48);
+        return { programme, ...result, inBand, future, include };
+      }).filter(item => item.include)
+        .sort((a, b) => Number(b.interestHit) - Number(a.interestHit) || b.fit - a.fit)
+        .slice(0, 6);
+
+      if (!scored.length) {
+        document.getElementById("recommendations").innerHTML = `<div class="empty-state">No close match is showing yet. Try selecting an interest. A student can also start with puzzles, observation, coding basics or science projects before entering a formal Olympiad pathway.</div>`;
+      } else {
+        document.getElementById("recommendations").innerHTML = scored.map(item => programmeCard(item.programme, item)).join("");
+      }
+      const interestText = interests.length ? interests.map(x => ({math:"mathematics",physics:"physics",chemistry:"chemistry",biology:"biology",astronomy:"astronomy",computing:"computing",environment:"environment",science:"integrated science"})[x]).join(", ") : "subject-score signals";
+      document.getElementById("resultIntro").textContent = `Class ${grade} · Interests: ${interestText}. Use these matches to begin a teacher–student conversation, not as a selection prediction.`;
+      document.getElementById("emptyResults").classList.add("hidden");
+      document.getElementById("resultsContent").classList.remove("hidden");
+
+      latestReport = [
+        "OLYMPIAD PATHWAYS — TFI CLASSROOM AHMEDABAD",
+        `Class: ${grade}`,
+        `Interests: ${interestText}`,
+        "Scores entered: " + Object.entries(scores).filter(([,v]) => v !== null).map(([k,v]) => `${k}: ${v}/100`).join("; "),
+        "",
+        "SUGGESTED PATHWAYS",
+        ...scored.map((item, i) => `${i+1}. ${item.programme.name} — fit indicator ${item.fit}/100\n   Path: ${item.programme.path.join(" → ")}\n   Next step: ${item.programme.cycle}`),
+        "",
+        "Note: This is a guidance aid, not an official eligibility check or a prediction of selection. Confirm all rules and dates with the organiser. Content reviewed 9 December 2026."
+      ].join("\n");
+      document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("assessmentForm").addEventListener("submit", event => {
+      event.preventDefault();
+      makeRecommendations();
+    });
+    document.getElementById("resetForm").addEventListener("click", () => {
+      setTimeout(() => {
+        document.getElementById("resultsContent").classList.add("hidden");
+        document.getElementById("emptyResults").classList.remove("hidden");
+        latestReport = "";
+      }, 0);
+    });
+    document.getElementById("copySummary").addEventListener("click", async () => {
+      if (!latestReport) return;
+      try {
+        await navigator.clipboard.writeText(latestReport);
+        document.getElementById("copySummary").textContent = "Copied ✓";
+      } catch {
+        document.getElementById("copySummary").textContent = "Copy unavailable";
+      }
+    });
+    document.getElementById("downloadSummary").addEventListener("click", () => {
+      if (!latestReport) return;
+      const file = new Blob([latestReport], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(file);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "olympiad-pathway-summary.txt";
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    function renderLibrary() {
+      document.getElementById("libraryGrid").innerHTML = PROGRAMMES.map(programme => programmeCard(programme)).join("");
+    }
+    function renderResources() {
+      document.getElementById("resourceGrid").innerHTML = RESOURCES.map(resource => `<article class="card resource-card"><h3>${resource.title}</h3><p>${resource.desc}</p><div class="resource-links">${linkList(resource.links)}</div></article>`).join("");
+    }
+    document.querySelectorAll("[data-panel-trigger]").forEach(button => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.panelTrigger;
+        document.querySelectorAll(".panel").forEach(panel => panel.classList.toggle("active", panel.id === target));
+        document.querySelectorAll("[data-panel-trigger]").forEach(item => item.setAttribute("aria-current", item === button ? "page" : "false"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    renderLibrary();
+    renderResources();
+  </script>
+</body>
+</html>

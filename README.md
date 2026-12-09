@@ -10,6 +10,7 @@ goal, and provides ways to support the club. 🌌
 - 📱 Responsive, single-page layout with sections for the story, photo gallery,
   club plan, budget, and support.
 - 📈 Fundraising progress in INR, manually updated every 24 hours in `index.html`.
+- 🧭 Xplore Olympiad-pathway tool at `xplore/`, linked from the main page.
 - 🖼️ Interactive photo viewer with previous/next navigation.
 - 💳 UPI QR code and payment link, plus expandable bank-transfer details.
 - 🔗 Optional sharing and copy-to-clipboard controls.
@@ -27,6 +28,8 @@ photo gallery, budget, and support options in a responsive, accessible page.
 ```text
 .
 ├── index.html                         # Page markup, styles, and JavaScript
+├── xplore/
+│   └── index.html                     # Interactive Olympiad pathways tool
 ├── IAPT_Bulletin_December2026_Anirvan.pdf # December camp bulletin published by IAPT
 └── images/                            # Project photos and UPI QR image
 ```
