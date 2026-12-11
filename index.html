@@ -95,7 +95,7 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .fundraising-raised-label,.fundraising-goal-label {display:block;color:var(--muted);font:600 .76rem/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .fundraising-goal {text-align:right;font:500 clamp(1.35rem,2.4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em}
 .fundraising-progress {position:relative;display:block;width:100%;height:22px;border:1px solid #30445e;border-radius:20px;overflow:hidden;background-color:#101e32;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.5px),radial-gradient(circle,#9bb9e7 0 .8px,transparent 1.4px);background-position:4px 3px,17px 9px;background-size:28px 18px,37px 22px}
-.fundraising-progress-fill {position:absolute;inset:0 auto 0 0;width:83.5%;min-width:18px;border-radius:20px;background:linear-gradient(90deg,#5b397f 0%,#356eaa 66%,#e8a94f 100%);box-shadow:0 0 12px #80b8ff65,inset 0 0 8px #fff3;transition:width 1.8s cubic-bezier(.22,.72,.28,1)}
+.fundraising-progress-fill {position:absolute;inset:0 auto 0 0;width:86%;min-width:18px;border-radius:20px;background:linear-gradient(90deg,#5b397f 0%,#356eaa 66%,#e8a94f 100%);box-shadow:0 0 12px #80b8ff65,inset 0 0 8px #fff3;transition:width 1.8s cubic-bezier(.22,.72,.28,1)}
 .fundraising-progress-fill::before,.fundraising-progress-fill::after {content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(circle at 20% 35%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 68% 68%,#fff2b0 0 1px,transparent 1.7px),radial-gradient(circle at 88% 24%,#fff 0 .8px,transparent 1.5px);background-size:43px 22px,59px 22px,67px 22px;opacity:.8;animation:fundraising-stars 3.2s linear infinite}
 .fundraising-progress-fill::after {background-position:19px 7px,31px 0,7px 13px;opacity:.55;animation-duration:4.7s;animation-direction:reverse}
 .fundraising-pluto-marker,.fundraising-heliopause-marker {position:absolute;z-index:2;top:0;bottom:0;width:2px}
@@ -451,19 +451,19 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       <div class="fundraising-progress-card">
         <!-- Update the raised amount, progress value, percentage and remaining amount manually. -->
         <div class="fundraising-amounts">
-          <div><span class="fundraising-raised-label">Raised so far (INR)</span><strong class="fundraising-raised" data-raised="16700">₹16,700</strong></div>
+          <div><span class="fundraising-raised-label">Raised so far (INR)</span><strong class="fundraising-raised" data-raised="17200">₹17,200</strong></div>
           <div class="fundraising-goal"><span class="fundraising-goal-label">Goal (INR)</span><strong>₹20,000</strong></div>
         </div>
-        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising mission progress on a scale from Earth to Voyager 1" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="16700" aria-valuetext="₹16,700 of ₹20,000 raised, 83.5 percent; 142.1 AU on the scale, past Pluto and the heliopause, heading toward Voyager 1 at about 170 AU"><div class="fundraising-progress-fill" style="width:0"><span class="fundraising-voyager" aria-hidden="true"><svg viewBox="0 0 32 24" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><path d="M2 3Q10 4 17 11q2 2 1 5-9 0-14-6Q2 7 2 3Z" fill="#b88734"/><path d="M4 5q6 4 12 9m-1-2 5 2 4-3m-4 3v4m3-4 4 1 1-3m-8 6 3 2" /><rect x="18" y="13" width="6" height="5" rx="1" fill="#d8ae4a"/><path d="m21 18 3 3" /><rect x="23" y="20" width="6" height="3" rx=".7" fill="#d8ae4a"/></g></svg></span></div><span class="fundraising-pluto-marker" aria-hidden="true"></span><span class="fundraising-heliopause-marker" aria-hidden="true"></span></div>
+        <div class="fundraising-progress" role="progressbar" aria-label="Fundraising mission progress on a scale from Earth to Voyager 1" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="17200" aria-valuetext="₹17,200 of ₹20,000 raised, 86 percent; 146.3 AU on the scale, past Pluto and the heliopause, heading toward Voyager 1 at about 170 AU"><div class="fundraising-progress-fill" style="width:0"><span class="fundraising-voyager" aria-hidden="true"><svg viewBox="0 0 32 24" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><path d="M2 3Q10 4 17 11q2 2 1 5-9 0-14-6Q2 7 2 3Z" fill="#b88734"/><path d="M4 5q6 4 12 9m-1-2 5 2 4-3m-4 3v4m3-4 4 1 1-3m-8 6 3 2" /><rect x="18" y="13" width="6" height="5" rx="1" fill="#d8ae4a"/><path d="m21 18 3 3" /><rect x="23" y="20" width="6" height="3" rx=".7" fill="#d8ae4a"/></g></svg></span></div><span class="fundraising-pluto-marker" aria-hidden="true"></span><span class="fundraising-heliopause-marker" aria-hidden="true"></span></div>
         <div class="fundraising-distance-scale" role="group" aria-label="Approximate distances from the Sun on a linear scale">
           <div><strong>Earth’s orbit</strong><span>1 AU · start</span></div>
           <div><strong>Pluto</strong><span>~39.5 AU</span></div>
           <div><strong>Heliopause</strong><span>~120 AU</span></div>
           <div><strong>Voyager 1</strong><span>~170 AU · probe</span></div>
         </div>
-        <p class="fundraising-distance-note">For this playful linear guide, the marker advances from 1 AU (Earth’s orbit) to about 170 AU (Voyager 1). At 83.5% funded, it reaches ~142.1 AU—past Pluto and the heliopause (~120 AU), heading toward Voyager 1. This is a fundraising scale, not Voyager 1’s real-time position.</p>
+        <p class="fundraising-distance-note">For this playful linear guide, the marker advances from 1 AU (Earth’s orbit) to about 170 AU (Voyager 1). At 86% funded, it reaches ~146.3 AU—past Pluto and the heliopause (~120 AU), heading toward Voyager 1. This is a fundraising scale, not Voyager 1’s real-time position.</p>
         <p class="fundraising-checkpoint"><strong>Status: Past the heliopause!</strong> We’ve crossed Pluto’s ~39.5 AU waypoint and the heliopause at ~120 AU, heading toward Voyager 1.</p>
-        <div class="fundraising-progress-meta"><span>₹3,300 to go</span><span class="fundraising-percent">83.5% funded</span></div>
+        <div class="fundraising-progress-meta"><span>₹2,800 to go</span><span class="fundraising-percent">86% funded</span></div>
         <div class="fundraising-action">
           <p class="fundraising-update-note">Fundraising status is updated manually every 24 hours.</p>
           <a class="button primary" href="#donate">Help us reach the target</a>
@@ -629,7 +629,7 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
       started = true;
       const target = Number(amount.dataset.raised);
       const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-      fill.style.width = '83.5%';
+      fill.style.width = '86%';
       if (reduceMotion) {
         amount.textContent = `₹${target.toLocaleString('en-IN')}`;
         return;
