@@ -156,6 +156,8 @@ h1 em {color:var(--rust);font-weight:400;white-space:nowrap}
 .field-notes-inner {padding-block:clamp(52px,6vw,82px)}
 .field-notes-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .field-note-card {background:#fffdf8;border:1px solid #d6d3c1}
+.recent-effort {border:3px solid var(--rust);box-shadow:0 12px 30px rgba(180,76,48,.22)}
+.recent-effort .photo-place {color:var(--rust);font-weight:750}
 .field-note-card>a {display:block;height:100%;text-decoration:none}
 .field-note-card img {width:100%;aspect-ratio:1.65;object-fit:cover}
 .field-note-copy {padding:19px 20px 21px}
@@ -551,13 +553,14 @@ html:not(.js) .copy-only,html:not(.js) .js-only {display:none}
   <section class="field-notes-section" id="field-notes" aria-labelledby="field-notes-title">
     <div class="wrap field-notes-inner">
       <div class="section-intro">
-        <div><p class="eyebrow section-label">Updates from the journey</p><h2 id="field-notes-title">Nutrino Field Notes</h2><p class="section-copy">Stories from our students’ visit to Gujarat Science City—what we saw, what we wondered, and what we might try next.</p></div>
+        <div><p class="eyebrow section-label">Recent Efforts</p><h2 id="field-notes-title">Nutrino Field Notes</h2><p class="section-copy">Stories from our students’ visit to Gujarat Science City—what we saw, what we wondered, and what we might try next.</p></div>
         <a class="button primary" href="nutrino-field-notes/index.html">Read all field notes <span aria-hidden="true">→</span></a>
       </div>
       <div class="field-notes-grid">
         <article class="field-note-card"><a href="nutrino-field-notes/astronomy.html"><img src="nutrino-field-notes/images/astronomy-entrance.jpg" alt="Students at the Astronomy and Space Science Gallery" loading="lazy"><div class="field-note-copy"><p class="photo-place">Field Note 1 · Astronomy</p><h3>We Stood Under the Planets</h3><p>Space suits, Moon missions, India’s space story, and questions about the sky above Ahmedabad.</p><p class="field-note-link">Read the astronomy note →</p></div></a></article>
         <article class="field-note-card"><a href="nutrino-field-notes/robotics.html"><img src="nutrino-field-notes/images/robotics-giant-robot.jpg" alt="Giant robot outside Gujarat Science City" loading="lazy"><div class="field-note-copy"><p class="photo-place">Field Note 2 · Robotics</p><h3>Can We Build a Robot?</h3><p>Robots led us to questions about sensors, motors, logic, and learning by trying again.</p><p class="field-note-link">Read the robotics note →</p></div></a></article>
         <article class="field-note-card"><a href="nutrino-field-notes/aquatic-life-climate.html"><img src="nutrino-field-notes/images/shark-tunnel.jpg" alt="Students walking through an aquarium shark tunnel" loading="lazy"><div class="field-note-copy"><p class="photo-place">Field Note 3 · Earth</p><h3>The Planet We Live On</h3><p>Aquatic life, habitats, the Nature Park, and questions about caring for our changing planet.</p><p class="field-note-link">Read the Earth note →</p></div></a></article>
+        <article class="field-note-card recent-effort"><a href="nutrino-field-notes/national-maths-carnival.html"><img src="nutrino-field-notes/images/stage.jpg" alt="Republic High School students and officials on the National Maths Carnival stage" loading="lazy"><div class="field-note-copy"><p class="photo-place">Recent Effort · National Maths Carnival</p><h3>Certificates and a Bronze Medal</h3><p>Our students received certificates for participation and a bronze medal in the Maths Quiz at Gujarat Science City.</p><p class="field-note-link">Read the National Maths Carnival note →</p></div></a></article>
       </div>
     </div>
   </section>
